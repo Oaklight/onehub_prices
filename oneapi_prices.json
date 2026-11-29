@@ -5806,8 +5806,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0375,
-      "output": 0.15
+      "input": 0.075,
+      "output": 0.3
     },
     {
       "model": "minimax/minimax-m3:batch",
@@ -5999,13 +5999,6 @@
       "output": 1.25
     },
     {
-      "model": "moonshotai/kimi-k2",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 0.285,
-      "output": 1.15
-    },
-    {
       "model": "moonshotai/kimi-k2-0905",
       "type": "tokens",
       "channel_type": 20,
@@ -6044,8 +6037,8 @@
       "model": "moonshotai/kimi-k3.1-pro",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.12015,
-      "output": 4.07615
+      "input": 0.1265,
+      "output": 4.4
     },
     {
       "model": "moonshotai/kimi-k3.1-pro:batch",
@@ -6884,8 +6877,8 @@
       "model": "openai/gpt-oss-20b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.015,
-      "output": 0.065
+      "input": 0.0375,
+      "output": 0.15
     },
     {
       "model": "openai/gpt-oss-20b:batch",
@@ -7465,8 +7458,8 @@
       "model": "tencent/hy3",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.04125,
-      "output": 0.165
+      "input": 0.066,
+      "output": 0.264
     },
     {
       "model": "tencent/hy4",
@@ -7486,8 +7479,8 @@
       "model": "tencent/hy4-preview",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.3753,
-      "output": 1.12545
+      "input": 0.417,
+      "output": 1.2505
     },
     {
       "model": "thedrummer/cydonia-24b-v4.1",
@@ -13498,5 +13491,5 @@
       "output": 0.0
     }
   ],
-  "updated_at": "2026-11-28T23:08:00Z"
+  "updated_at": "2026-11-29T04:43:44Z"
 }
