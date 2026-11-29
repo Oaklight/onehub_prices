@@ -1124,8 +1124,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.075,
-      "output": 0.3
+      "input": 0.0375,
+      "output": 0.15
     },
     {
       "model": "minimax/minimax-m3:batch",
@@ -1481,7 +1481,7 @@
       "model": "nvidia/nemotron-3.5-lightning",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.025,
+      "input": 0.035,
       "output": 0.1
     },
     {
@@ -2482,8 +2482,8 @@
       "model": "qwen/qwen3.5-9b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.039,
-      "output": 0.057
+      "input": 0.0375,
+      "output": 0.0555
     },
     {
       "model": "qwen/qwen3.5-flash-02-23",
@@ -2776,8 +2776,8 @@
       "model": "tencent/hy3",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.066,
-      "output": 0.264
+      "input": 0.04125,
+      "output": 0.165
     },
     {
       "model": "tencent/hy4",
@@ -2797,8 +2797,8 @@
       "model": "tencent/hy4-preview",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.417,
-      "output": 1.2505
+      "input": 0.3753,
+      "output": 1.12545
     },
     {
       "model": "thedrummer/cydonia-24b-v4.1",
@@ -3259,9 +3259,9 @@
       "model": "~z-ai/glm-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.03495,
-      "output": 0.7
+      "input": 0.0349,
+      "output": 0.66
     }
   ],
-  "updated_at": "2026-11-29T14:46:54Z"
+  "updated_at": "2026-11-29T23:31:17Z"
 }
