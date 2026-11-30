@@ -5155,7 +5155,7 @@
       "model": "deepseek/deepseek-v4-pro",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.445,
+      "input": 0.44409,
       "output": 0.75345
     },
     {
@@ -5806,8 +5806,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0375,
-      "output": 0.15
+      "input": 0.075,
+      "output": 0.3
     },
     {
       "model": "minimax/minimax-m3:batch",
@@ -6151,13 +6151,6 @@
       "channel_type": 20,
       "input": 0.0,
       "output": 0.0
-    },
-    {
-      "model": "nvidia/nemotron-3.5-content-safety",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 0.1,
-      "output": 0.1
     },
     {
       "model": "nvidia/nemotron-3.5-lightning",
@@ -7164,8 +7157,8 @@
       "model": "qwen/qwen3.5-9b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0375,
-      "output": 0.0555
+      "input": 0.0425,
+      "output": 0.0625
     },
     {
       "model": "qwen/qwen3.5-flash-02-23",
@@ -7458,8 +7451,8 @@
       "model": "tencent/hy3",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.04125,
-      "output": 0.165
+      "input": 0.066,
+      "output": 0.264
     },
     {
       "model": "tencent/hy4",
@@ -7479,8 +7472,8 @@
       "model": "tencent/hy4-preview",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.3753,
-      "output": 1.12545
+      "input": 0.417,
+      "output": 1.2505
     },
     {
       "model": "thedrummer/cydonia-24b-v4.1",
@@ -7717,8 +7710,8 @@
       "model": "z-ai/glm-4.7",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.3,
-      "output": 1.1
+      "input": 0.2,
+      "output": 0.875
     },
     {
       "model": "z-ai/glm-4.7-flash",
@@ -7773,8 +7766,8 @@
       "model": "z-ai/glm-5.3-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.075,
-      "output": 0.25
+      "input": 0.0525,
+      "output": 0.17
     },
     {
       "model": "z-ai/glm-5.3-flash:batch",
@@ -7864,8 +7857,8 @@
       "model": "~deepseek/deepseek-v4-flash-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.02266,
-      "output": 0.06798
+      "input": 0.0228,
+      "output": 0.135
     },
     {
       "model": "~google/gemini-flash-latest",
@@ -13491,5 +13484,5 @@
       "output": 0.0
     }
   ],
-  "updated_at": "2026-11-29T23:31:17Z"
+  "updated_at": "2026-11-30T05:17:12Z"
 }
