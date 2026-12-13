@@ -22,12 +22,17 @@ PROVIDER_YAML_MAP = {
     "Qwen": "Qwen.yaml",
     "MiniMax": "MiniMax.yaml",
     "xAI": "xAI.yaml",
+    "Zhipu (智谱)": "Zhipu.yaml",
 }
 
 # Mapping from llm_readable_pricing_urls.yaml provider key to parser function name
 PROVIDER_PARSER_MAP = {
     "OpenAI": "parse_openai",
     "Anthropic": "parse_anthropic",
+    "xAI": "parse_xai",
+    "Qwen": "parse_qwen",
+    "MiniMax": "parse_minimax",
+    "Zhipu (智谱)": "parse_zhipu",
 }
 
 HEADERS = {
@@ -101,137 +106,136 @@ def _fmt_price(value, unit="usd / M"):
     return f"{s} {unit}"
 
 
-def parse_openai(md_text):
-    """Parse OpenAI pricing.md JSX rows into unified price list.
+def _parse_price_cell(cell):
+    """Parse a price cell like '$5.00' or '$2.00 ' or '-' into float or None."""
+    cell = cell.strip()
+    if not cell or cell == "-":
+        return None
+    # Remove $ and any trailing annotation like superscript
+    cell = re.sub(r"<[^>]+>", "", cell)  # strip HTML tags like <sup>
+    m = re.search(r"\$?([\d.]+)", cell)
+    if m:
+        return float(m.group(1))
+    return None
 
-    Extracts data from two sources:
-    1. The first standard-tier TextTokenPricingTables rows={[...]} block (flagship models)
-    2. The specialized models GroupedPricingTable rows (deep research, embedding, etc.)
+
+def parse_openai(md_text):
+    """Parse OpenAI pricing.md markdown tables into unified price list.
+
+    The current pricing.md uses standard markdown tables (not JSX).
+    We extract the 'Standard pricing data' section's first table(s).
+    Long-context columns are ignored; we use short-context input/output/cached.
     """
     results = []
+    # Isolate the Standard pricing section (before Fast/Ultrafast/Batch)
+    std_start = md_text.find("Standard pricing data")
+    if std_start == -1:
+        std_start = md_text.find("### Standard")
+    fast_start = md_text.find("### Fast", std_start + 1) if std_start != -1 else -1
+    section = md_text[std_start:fast_start] if fast_start != -1 else md_text[std_start:] if std_start != -1 else md_text
 
-    # --- 1. Flagship models: first standard-tier rows={[...]} block ---
-    # Find the first <div data-content-switcher-pane data-value="standard"> block
-    # and extract its rows={[...]}
-    standard_pane_pattern = re.compile(
-        r'data-content-switcher-pane\s+data-value="standard".*?'
-        r"rows=\{\[(.*?)\]\}",
-        re.DOTALL,
-    )
-    match = standard_pane_pattern.search(md_text)
-    if match:
-        rows_text = match.group(1)
-        _parse_jsx_rows(rows_text, results)
+    seen = set()
+    for line in section.split("\n"):
+        line = line.strip()
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.split("|")]
+        cells = [c for c in cells if c]
+        if not cells:
+            continue
+        # Skip header/separator
+        if cells[0].lower() == "model" or cells[0].startswith("---"):
+            continue
+        model_raw = cells[0]
+        # Clean model name: remove parenthetical suffix like " (<272K context length)"
+        model_name = re.sub(r"\s*\([^)]*\)\s*$", "", model_raw).strip()
+        if not model_name or model_name in seen:
+            continue
+        # Determine column layout:
+        # Wide table: Model | Short input | Short output | Short cached | ... (11 cols)
+        # Narrow table: Model | Input | Output | Cached input (4 cols)
+        if len(cells) >= 4:
+            if len(cells) >= 11:
+                # Wide: input=cells[1], output=cells[2], cached=cells[3]
+                inp_v = _parse_price_cell(cells[1])
+                out_v = _parse_price_cell(cells[2])
+                cached_v = _parse_price_cell(cells[3])
+            else:
+                inp_v = _parse_price_cell(cells[1])
+                out_v = _parse_price_cell(cells[2])
+                cached_v = _parse_price_cell(cells[3]) if len(cells) > 3 else None
 
-    # --- 2. Specialized models (deep research, computer use, embedding, moderation) ---
-    # These use { model: "Category", rows: [...] } format
-    # We need bracket-counting since inner arrays contain ']' characters
-    spec_start = md_text.find("Specialized models")
-    if spec_start != -1:
-        spec_text = md_text[spec_start:]
-        model_header_pattern = re.compile(r'model:\s*"([^"]+)",\s*rows:\s*\[')
-        for m in model_header_pattern.finditer(spec_text):
-            category = m.group(1)
-            if category in ("Containers", "File search", "Agent Kit"):
-                continue
-            # Extract balanced bracket content starting after "rows: ["
-            bracket_start = m.end() - 1  # position of '['
-            rows_text = _extract_bracket_content(spec_text, bracket_start)
-            if rows_text:
-                _parse_jsx_rows(rows_text, results)
+            entry = {
+                "model": model_name,
+                "input": _fmt_price(inp_v) if inp_v is not None else None,
+                "output": _fmt_price(out_v) if out_v is not None else None,
+            }
+            if cached_v is not None:
+                entry["cached_tokens"] = _fmt_price(cached_v)
+            # Only keep if at least input/output present
+            if entry["input"] or entry["output"]:
+                results.append(entry)
+                seen.add(model_name)
 
     return results
-
-
-def _parse_jsx_rows(rows_text, results):
-    """Parse JSX row arrays like ["model-name", input, cached, output] into results list."""
-    # Match each row: ["model-name", value, value, value]
-    row_pattern = re.compile(
-        r'\["([^"]+)"\s*,\s*'  # model name
-        r"([^,\]]+)\s*,\s*"  # input
-        r"([^,\]]+)\s*,\s*"  # cached
-        r"([^\]]+)\]"  # output
-    )
-    for row_match in row_pattern.finditer(rows_text):
-        model_name = row_match.group(1).strip()
-        input_val = row_match.group(2).strip()
-        cached_val = row_match.group(3).strip()
-        output_val = row_match.group(4).strip()
-
-        # Clean up model name: remove context annotations like "(<272K context length)"
-        model_name = re.sub(r"\s*\([^)]*\)\s*$", "", model_name).strip()
-
-        entry = {
-            "model": model_name,
-            "input": _parse_jsx_value(input_val),
-            "output": _parse_jsx_value(output_val),
-        }
-        cached = _parse_jsx_value(cached_val)
-        if cached is not None:
-            entry["cached_tokens"] = cached
-
-        results.append(entry)
-
-
-def _parse_jsx_value(val_str):
-    """Parse a single JSX price value into a price string."""
-    val_str = val_str.strip().strip('"').strip("'")
-    if val_str in ("null", '""', "''", '"-"', "-"):
-        return None
-    if val_str.lower() == '"free"' or val_str.lower() == "free":
-        return "0"
-    try:
-        num = float(val_str)
-        if num == 0:
-            return "0"
-        return _fmt_price(num)
-    except ValueError:
-        return None
 
 
 def parse_anthropic(md_text):
     """Parse Anthropic pricing.md markdown table into unified price list.
 
     Expected table format:
-    | Model | Base Input Tokens | 5m Cache Writes | 1h Cache Writes | Cache Hits & Refreshes | Output Tokens |
+    | Model | Base input tokens | 5m Cache Writes | 1h Cache Writes | Cache Hits & Refreshes | Output Tokens |
     | Claude Opus 4.6 | $5 / MTok | ... | ... | $0.50 / MTok | $25 / MTok |
     """
     results = []
 
-    # Model name to API model ID mapping
-    # Display name -> YAML canonical model ID
-    # NOTE: When Anthropic adds new models, add a mapping here.
     name_to_id = {
+        "Claude Fable 5.2": "claude-fable-5-2",
+        "Claude Mythos 5.2": "claude-mythos-5-2",
+        "Claude Fable 5.1": "claude-fable-5-1",
+        "Claude Mythos 5.1": "claude-mythos-5-1",
+        "Claude Fable 5": "claude-fable-5",
+        "Claude Mythos 5": "claude-mythos-5",
+        "Claude Sonnet 5.5": "claude-sonnet-5-5",
+        "Claude Opus 5.5": "claude-opus-5-5",
+        "Claude Opus 5": "claude-opus-5",
+        "Claude Opus 4.8": "claude-opus-4-8",
+        "Claude Opus 4.7": "claude-opus-4-7",
         "Claude Opus 4.6": "claude-opus-4-6",
         "Claude Opus 4.5": "claude-opus-4-5",
         "Claude Opus 4.1": "claude-opus-4-1",
         "Claude Opus 4": "claude-opus-4",
+        "Claude Sonnet 5": "claude-sonnet-5",
         "Claude Sonnet 4.6": "claude-sonnet-4-6",
         "Claude Sonnet 4.5": "claude-sonnet-4-5",
         "Claude Sonnet 4": "claude-sonnet-4",
         "Claude Sonnet 3.7": "claude-3-7-sonnet",
         "Claude Sonnet 3.5 v2": "claude-3-5-sonnet-v2",
         "Claude Sonnet 3.5": "claude-3-5-sonnet",
+        "Claude Haiku 5.5": "claude-haiku-5-5",
         "Claude Haiku 4.5": "claude-haiku-4-5",
         "Claude Haiku 3.5": "claude-3-5-haiku",
         "Claude Opus 3": "claude-3-opus",
         "Claude Haiku 3": "claude-3-haiku",
     }
 
-    # Find the main pricing table
+    # Find the main pricing table (stop before Cloud platform pricing)
     lines = md_text.split("\n")
     in_table = False
+    seen_ids = set()
     for line in lines:
-        line = line.strip()
-        if not line.startswith("|"):
-            if in_table:
-                break
+        # Stop at next major section after model pricing
+        if line.startswith("## Cloud platform"):
+            break
+        line_stripped = line.strip()
+        if not line_stripped.startswith("|"):
+            if in_table and line_stripped and not line_stripped.startswith("*") and not line_stripped.startswith("<"):
+                # Allow footnote lines between tables, but skip them
+                pass
             continue
-        cells = [c.strip() for c in line.split("|")]
-        # Remove empty first/last cells from leading/trailing pipes
+        cells = [c.strip() for c in line_stripped.split("|")]
         cells = [c for c in cells if c]
 
-        # Skip header and separator rows
         if "Model" in cells[0] or cells[0].startswith("---"):
             in_table = True
             continue
@@ -246,8 +250,6 @@ def parse_anthropic(md_text):
         cache_hits = cells[4]
         output = cells[5]
 
-        # Clean model name: remove markdown links like ([deprecated](/docs/...))
-        # Strip everything from first " (" onwards
         paren_idx = model_display.find(" (")
         model_clean = (
             model_display[:paren_idx].strip()
@@ -258,6 +260,10 @@ def parse_anthropic(md_text):
         model_id = name_to_id.get(model_clean)
         if not model_id:
             continue
+        if model_id in seen_ids:
+            # Haiku 5.5 appears twice (two prompt-length tiers); keep first (standard)
+            continue
+        seen_ids.add(model_id)
 
         entry = {
             "model": model_id,
@@ -275,11 +281,9 @@ def parse_anthropic(md_text):
 
 def _parse_anthropic_price(price_str):
     """Parse Anthropic price string like '$5 / MTok' into 'X usd / M'."""
-    price_str = price_str.strip()
+    price_str = re.sub(r"<[^>]+>", "", price_str).strip()
     if not price_str or price_str == "-":
         return None
-
-    # Match pattern: $X.XX / MTok
     m = re.match(r"\$?([\d.]+)\s*/\s*MTok", price_str)
     if m:
         val = float(m.group(1))
@@ -287,7 +291,257 @@ def _parse_anthropic_price(price_str):
     return None
 
 
+def parse_xai(md_text):
+    """Parse xAI pricing.md Text API Pricing table.
+
+    Uses the short-context tier (< 200k prompt tokens) for standard pricing.
+    Long-context rows (> 200k) are skipped/deduped.
+    """
+    results = []
+    # Isolate Text API Pricing section
+    start = md_text.find("### Text API Pricing")
+    end = md_text.find("### Image", start + 1) if start != -1 else -1
+    section = md_text[start:end] if end != -1 else md_text[start:] if start != -1 else md_text
+
+    seen = set()
+    for line in section.split("\n"):
+        line = line.strip()
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.split("|")]
+        cells = [c for c in cells if c]
+        if not cells or cells[0] == "Model" or cells[0].startswith("---"):
+            continue
+        if len(cells) < 5:
+            continue
+        model_raw = cells[0]
+        # Skip long-context rows (dedup: keep short-context only)
+        if "\u2265" in model_raw or ">= 200k" in model_raw or "≥" in model_raw:
+            continue
+        # Model name is before parenthetical tier
+        paren = model_raw.find(" (")
+        model_name = model_raw[:paren].strip() if paren != -1 else model_raw.strip()
+        if not model_name or model_name in seen:
+            continue
+
+        inp_v = _parse_price_cell(cells[2]) if len(cells) > 2 else None
+        cached_v = _parse_price_cell(cells[3]) if len(cells) > 3 else None
+        out_v = _parse_price_cell(cells[4]) if len(cells) > 4 else None
+
+        entry = {
+            "model": model_name,
+            "input": _fmt_price(inp_v) if inp_v is not None else None,
+            "output": _fmt_price(out_v) if out_v is not None else None,
+        }
+        if cached_v is not None:
+            entry["cached_tokens"] = _fmt_price(cached_v)
+        if entry["input"] or entry["output"]:
+            results.append(entry)
+            seen.add(model_name)
+
+    return results
+
+
+
+def parse_qwen(md_text):
+    """Parse Qwen (Alibaba Bailian) HTML pricing tables.
+
+    The page uses HTML tables inside markdown with tiered pricing.
+    Takes the cheapest tier (first row) per model. Prices in RMB.
+    Only parses the Qwen LLM section before third-party models.
+    """
+    results = []
+    seen = set()
+
+    # Limit to Qwen LLM text section (before third-party)
+    start = md_text.find("## 文本生成-千问")
+    end = md_text.find("## 文本生成-第三方模型")
+    if start != -1:
+        section = md_text[start:end] if end != -1 else md_text[start:]
+    else:
+        section = md_text
+
+    tables = re.findall(r"<table.*?</table>", section, re.DOTALL)
+
+    def _clean(html):
+        s = re.sub(r"<[^>]+>", " ", html)
+        s = re.sub(r"\s+", " ", s).strip()
+        return s
+
+    def _qwen_price(s):
+        if not s or s in ("无", "免费", "-", "Free"):
+            return None
+        m = re.search(r"([\d.]+)\s*元", s)
+        if m:
+            return float(m.group(1))
+        return None
+
+    def _model_name(raw):
+        s = _clean(raw)
+        m = re.match(r"([\w.\-]+)", s)
+        return m.group(1) if m else None
+
+    for t in tables:
+        ths = re.findall(r"<th[^>]*>(.*?)</th>", t, re.DOTALL)
+        hdrs = [_clean(th) for th in ths]
+        joined = " ".join(hdrs)
+        if "模型 ID" not in joined or "输入单价" not in joined:
+            continue
+        # Skip international deployment-range variants
+        if "服务部署范围" in joined:
+            continue
+
+        # Find column indices
+        model_idx = input_idx = output_idx = -1
+        for hi, h in enumerate(hdrs):
+            if "模型 ID" in h:
+                model_idx = hi
+            elif "输入单价" in h:
+                input_idx = hi
+            elif "输出单价" in h and "输入" not in h:
+                output_idx = hi
+        if model_idx == -1 or input_idx == -1 or output_idx == -1:
+            continue
+
+        rows = re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.DOTALL)
+        for row in rows:
+            if "<th" in row:
+                continue
+            tds = re.findall(r"<td[^>]*>(.*?)</td>", row, re.DOTALL)
+            if not tds:
+                continue
+            # Only parse full rows (tier continuation rows have fewer cells)
+            if len(tds) != len(hdrs):
+                continue
+            name = _model_name(tds[model_idx]) if model_idx < len(tds) else None
+            if not name or name in seen:
+                continue
+            # Skip non-qwen/tongyi/gui entries that leaked in (should not after section limit)
+            if not re.match(r"^(qwen|qwq|qvq|tongyi|gui|multimodal|text-embedding|gte|qwen)[\w.\-]*$", name, re.I):
+                continue
+
+            inp = _qwen_price(_clean(tds[input_idx])) if input_idx < len(tds) else None
+            out = _qwen_price(_clean(tds[output_idx])) if output_idx < len(tds) else None
+            if inp is None and out is None:
+                continue
+
+            entry = {
+                "model": name,
+                "input": _fmt_price(inp, "rmb / M") if inp is not None else None,
+                "output": _fmt_price(out, "rmb / M") if out is not None else None,
+            }
+            if entry["input"] or entry["output"]:
+                results.append(entry)
+                seen.add(name)
+
+    return results
+
+
+def parse_minimax(md_text):
+    """Parse MiniMax pricing: LLM pipe table in ## 语言模型 section. Prices in RMB."""
+    results = []
+    seen = set()
+
+    # Only LLM section
+    start = md_text.find("## 语言模型")
+    end = md_text.find("## 视频", start + 1) if start != -1 else -1
+    section = md_text[start:end] if start != -1 and end != -1 else md_text
+
+    for line in section.split("\n"):
+        stripped = line.strip()
+        # Skip blockquote-nested (history accordion)
+        if line.lstrip().startswith(">"):
+            continue
+        if not stripped.startswith("|"):
+            continue
+        cells = [c.strip() for c in stripped.split("|")]
+        cells = [c for c in cells if c]
+        if not cells or "模型" in cells[0] or cells[0].startswith("---"):
+            continue
+        if len(cells) < 3:
+            continue
+        model = re.sub(r"\*+", "", cells[0]).strip()
+        if not model or model in seen:
+            continue
+
+        def _rmb_price(s):
+            s = re.sub(r"~~[^~]+~~\s*", "", s).strip()
+            m = re.search(r"([\d.]+)", s)
+            return float(m.group(1)) if m else None
+
+        inp = _rmb_price(cells[1]) if len(cells) > 1 else None
+        out = _rmb_price(cells[2]) if len(cells) > 2 else None
+        cache = _rmb_price(cells[3]) if len(cells) > 3 else None
+
+        entry = {
+            "model": model,
+            "input": _fmt_price(inp, "rmb / M") if inp is not None else None,
+            "output": _fmt_price(out, "rmb / M") if out is not None else None,
+        }
+        if cache is not None:
+            entry["cached_tokens"] = _fmt_price(cache, "rmb / M")
+        if entry["input"] or entry["output"]:
+            results.append(entry)
+            seen.add(model)
+
+    return results
+
+
+def parse_zhipu(md_text):
+    """Parse Zhipu (z.ai) pricing: markdown pipe tables with USD per 1M tokens."""
+    results = []
+    seen = set()
+
+    def _usd_price(s):
+        s = s.replace("\\", "").strip()
+        if not s or s == "-" or s.lower() in ("free", "limited-time free"):
+            return 0.0 if "free" in s.lower() else None
+        # Extract $ value, e.g. $1.4 or $0.26
+        m = re.search(r"\$?([\d.]+)", s)
+        return float(m.group(1)) if m else None
+
+    for line in md_text.split("\n"):
+        # Strip blockquote prefix to handle accordion-collapsed tables
+        stripped = re.sub(r"^\s*>\s*", "", line).strip()
+        if not stripped.startswith("|"):
+            continue
+        cells = [c.strip() for c in stripped.split("|")]
+        cells = [c for c in cells if c]
+        if not cells or cells[0] in ("Model", "Tool", "Agent") or cells[0].startswith("---"):
+            continue
+        # Token-model tables have 5 cols: Model | Input | Cached | Storage | Output
+        if len(cells) < 5:
+            continue
+        # Heuristic: token tables contain $ in price cols
+        if "$" not in cells[1] and "$" not in cells[4]:
+            continue
+        # Skip vision that has no cash value check - but include if it has $ pricing
+        model = re.sub(r"\*+", "", cells[0]).strip()
+        if not model or model in seen:
+            continue
+
+        inp = _usd_price(cells[1])
+        cache = _usd_price(cells[2])
+        out = _usd_price(cells[4])
+
+        entry = {
+            "model": model,
+            "input": _fmt_price(inp) if inp is not None else None,
+            "output": _fmt_price(out) if out is not None else None,
+        }
+        if cache is not None and cache != 0:
+            entry["cached_tokens"] = _fmt_price(cache)
+        elif cache == 0:
+            entry["cached_tokens"] = "0"
+        if entry["input"] or entry["output"]:
+            results.append(entry)
+            seen.add(model)
+
+    return results
+
+
 # ---------------------------------------------------------------------------
+# YAML Loader + Alias Resolver# ---------------------------------------------------------------------------
 # YAML Loader + Alias Resolver
 # ---------------------------------------------------------------------------
 
@@ -325,6 +579,7 @@ def build_alias_index(yaml_models):
         if model_info is None:
             continue
         name_to_canonical[model_name] = model_name
+        name_to_canonical[model_name.lower()] = model_name
 
         aliases = model_info.get("aliases", [])
         if isinstance(aliases, str):
@@ -334,8 +589,11 @@ def build_alias_index(yaml_models):
             alias = alias.strip()
             if "*" in alias:
                 wildcard_patterns.append((alias, model_name))
+                # Also add lowercase variant for case-insensitive matching
+                wildcard_patterns.append((alias.lower(), model_name))
             else:
                 name_to_canonical[alias] = model_name
+                name_to_canonical[alias.lower()] = model_name
 
     return name_to_canonical, wildcard_patterns
 
@@ -344,10 +602,12 @@ def resolve_model_name(name, name_to_canonical, wildcard_patterns):
     """Resolve an official model name to the canonical YAML model name."""
     if name in name_to_canonical:
         return name_to_canonical[name]
+    if name.lower() in name_to_canonical:
+        return name_to_canonical[name.lower()]
 
-    # Try wildcard matching
+    # Try wildcard matching (case-insensitive)
     for pattern, canonical in wildcard_patterns:
-        if fnmatch.fnmatch(name, pattern):
+        if fnmatch.fnmatch(name, pattern) or fnmatch.fnmatch(name.lower(), pattern.lower()):
             return canonical
 
     return None
@@ -361,7 +621,8 @@ def resolve_model_name(name, name_to_canonical, wildcard_patterns):
 def normalize_price(price_str):
     """Normalize a price string for comparison.
 
-    Returns (float_value, unit) or None if not parseable.
+    Returns (float_value, currency) or None if not parseable.
+    Normalizes M/K to per-million basis: X/K == X*1000/M.
     """
     if price_str is None:
         return None
@@ -369,10 +630,16 @@ def normalize_price(price_str):
     if price_str == "0":
         return (0.0, "")
 
-    # Try to parse as "X unit" format
     m = re.match(r"^([\d.]+)\s*(.*)$", price_str.strip())
     if m:
-        return (float(m.group(1)), m.group(2).strip())
+        val = float(m.group(1))
+        unit = m.group(2).strip().lower()
+        # Normalize /K to /M (multiply by 1000)
+        if "/k" in unit or "/ k" in unit:
+            val = val * 1000
+            unit = unit.replace("/k", "/m").replace("/ k", "/ m")
+        currency = "rmb" if "rmb" in unit else ("usd" if "usd" in unit else unit)
+        return (val, currency)
     return None
 
 
