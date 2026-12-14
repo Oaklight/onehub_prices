@@ -8,7 +8,22 @@ models:
 
     # 大模型系列
 
-    # Qwen3.7 系列（2026年5月最新旗舰）
+    # Qwen3.8 系列（2026年8月最新旗舰）
+    qwen3.8-max-prime:
+      # 优速模式(Prime)，非思考和思考模式
+      # 无阶梯计价：0<Token≤1M: 24元输入/72元输出 (per M)
+      input: 24 rmb / M
+      output: 72 rmb / M
+
+    qwen3.8-max:
+      # 非思考和思考模式，支持Batch半价，支持上下文缓存
+      # 无阶梯计价：0<Token≤1M: 12元输入/36元输出 (per M)
+      input: 12 rmb / M
+      output: 36 rmb / M
+      extra_ratios:
+        - cached_tokens: 0.2
+
+    # Qwen3.7 系列
     qwen3.7-max:
       aliases:
         - qwen3.7-max-2026*
@@ -112,6 +127,18 @@ models:
         - reasoning_tokens: 0.008 rmb / K # 思考模式输出价格
         - cached_tokens: 0.2
 
+    # Qwen3.7 Flash - 支持思考和非思考模式，支持Batch半价，支持上下文缓存
+    qwen3.7-flash:
+      aliases:
+        - qwen3.7-flash-*
+      # 阶梯计价：0<Token≤32K: 0.2元输入/0.8元输出 (per M)
+      # 32K<Token≤256K: 0.6元输入/2.4元输出
+      # 256K<Token≤1M: 1.2元输入/4.8元输出
+      input: 0.6 rmb / M # 取32k~256k价格
+      output: 2.4 rmb / M
+      extra_ratios:
+        - cached_tokens: 0.2
+
     # Qwen3.5 Flash - 默认开启思考模式
     qwen3.5-flash:
       aliases:
@@ -150,6 +177,8 @@ models:
 
     # Qwen3.5 Omni 系列（新增 Plus 级别）
     qwen3.5-omni-plus:
+      aliases:
+        - qwen3.5-omni-plus-2026*
       # 多模态：文本/图片/视频输入 + 音频输入，文本+音频输出
       input: 7 rmb / M # 文本/图片/视频输入
       output: 40 rmb / M # 文本输出（含多模态输入场景）
@@ -158,6 +187,8 @@ models:
         - output_audio_tokens: 213 rmb / M
 
     qwen3.5-omni-flash:
+      aliases:
+        - qwen3.5-omni-flash-2026*
       # 多模态：文本/图片/视频输入 + 音频输入，文本+音频输出
       input: 2.2 rmb / M # 文本/图片/视频输入
       output: 13.3 rmb / M # 文本输出（含多模态输入场景）
@@ -166,6 +197,8 @@ models:
         - output_audio_tokens: 72 rmb / M
 
     qwen3.5-omni-plus-realtime:
+      aliases:
+        - qwen3.5-omni-plus-realtime-2026*
       # 多模态实时：文本/图片输入 + 音频输入（无视频），文本+音频输出
       input: 10 rmb / M # 文本/图片输入
       output: 60 rmb / M # 文本输出
@@ -174,6 +207,8 @@ models:
         - output_audio_tokens: 300 rmb / M
 
     qwen3.5-omni-flash-realtime:
+      aliases:
+        - qwen3.5-omni-flash-realtime-2026*
       # 多模态实时：文本/图片输入 + 音频输入（无视频），文本+音频输出
       input: 3.3 rmb / M # 文本/图片输入
       output: 20 rmb / M # 文本输出
@@ -333,8 +368,12 @@ models:
 
     # 深入研究模型 qwen-deep-research
     qwen-deep-research:
-      input: 0.054 rmb / K
-      output: 0.163 rmb / K
+      input: 54 rmb / M
+      output: 163 rmb / M
+    qwen-deep-research-2025-12-15:
+      # 旧版本快照，价格更高
+      input: 79 rmb / M
+      output: 236 rmb / M
 
     # 对话分析模型
     tongyi-xiaomi-analysis-flash:
@@ -469,6 +508,12 @@ models:
         - input_audio_tokens: 40 rmb / M
         - input_image_tokens: 3.3 rmb / M
         - output_audio_tokens: 160 rmb / M
+
+    # Qwen-Audio 3.0 TTS 语音合成
+    qwen-audio-3.0-tts-plus:
+      output: 1.4 rmb / 10K_chars # 按万字符计费
+    qwen-audio-3.0-tts-flash:
+      output: 1 rmb / 10K_chars # 按万字符计费
 
     # =================================== 开源模型，仅包含最新 ===================================
 
