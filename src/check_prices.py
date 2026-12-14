@@ -1,4 +1,25 @@
-"""Price diff checker: fetches official pricing pages and diffs against local YAML files."""
+"""
+Price diff checker: fetches official pricing pages and diffs against local YAML files.
+
+Pruning policy
+--------------
+- Official site no longer lists a model => **prune it from YAML** (delete the
+  entry).  Do NOT move it to a ``deprecated`` section.  The git history is the
+  archive; keeping stale entries bloats the file and hides real diffs.
+- For providers whose official site is an SPA / not directly crawlable
+  (e.g. Baidu, Tencent, Xiaomi, StepFun, Doubao-Seed, Moonshot, Mistral when
+  the llms.txt pricing link is down), use the OpenRouter fallback
+  (``get_openrouter_fallback.fetch_or_pricing_for_provider``).  Entries sourced
+  from OR carry ``source=openrouter`` and, for RMB-native providers, a
+  currency note.  Treat OR prices as advisory -- confirm against the provider
+  console before updating YAML, because OR may lag or blend regional prices.
+- OR fallback rule: if the official page *is* crawlable, the official price
+  wins; OR is only a fallback when there is no ``pricing_md`` URL.
+
+See Also:
+    src/get_openrouter_fallback.py -- OR fetcher and PROVIDER_INFO table.
+    llm_readable_pricing_urls.yaml -- per-provider crawl source of truth.
+"""
 
 import fnmatch
 import os
@@ -7,6 +28,8 @@ import sys
 
 from _vendor import httpclient
 from _vendor import yaml
+
+# Optional OR fallback (imported lazily in check_or_fallback)
 
 # Resolve project root relative to this script
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -823,6 +846,82 @@ def print_report(provider_name, diff_result):
             print(f"  {name}")
 
     print()
+
+
+# ---------------------------------------------------------------------------
+# OpenRouter fallback helper
+# ---------------------------------------------------------------------------
+
+
+def check_or_fallback(provider_name: str, or_namespace: str):
+    """Compare OR models for *or_namespace* against local YAML for *provider_name*.
+
+    This is the fallback path for providers whose official site is an SPA or
+    otherwise not crawlable (no ``pricing_md`` in llm_readable_pricing_urls.yaml).
+
+    Args:
+        provider_name: YAML channel key, e.g. ``"Baidu"``, ``"Mistral"``.
+            Must exist in ``manual_prices/<name>.yaml``.
+        or_namespace: OR namespace prefix, e.g. ``"baidu"``, ``"mistralai"``,
+            ``"tencent"``, ``"xiaomi"``, ``"stepfun"``.
+
+    Returns:
+        diff dict (same shape as :func:`diff_prices`) or None on error.
+
+    Side effect:
+        Prints a report via :func:`print_report` with an ``[OR fallback]``
+        prefix so the source is obvious in CI logs.
+
+    Example::
+
+        result = check_or_fallback("Baidu", "baidu")
+        # result["yaml_only"] are stale models to prune
+        # result["new_models"] are models OR lists that YAML is missing
+    """
+    try:
+        from get_openrouter_fallback import fetch_or_pricing_for_provider
+    except ImportError as e:
+        print(f"[OR fallback] import failed: {e}")
+        return None
+
+    yaml_file = f"{provider_name}.yaml"
+    yaml_path = os.path.join(MANUAL_PRICES_DIR, yaml_file)
+    if not os.path.exists(yaml_path):
+        print(f"[OR fallback] YAML not found: {yaml_file}")
+        return None
+
+    print(f"[OR fallback] {provider_name} <- OR namespace '{or_namespace}'")
+    try:
+        or_prices = fetch_or_pricing_for_provider(or_namespace)
+    except Exception as e:
+        print(f"[OR fallback] fetch failed for {or_namespace}: {e}")
+        return None
+
+    if not or_prices:
+        print(f"[OR fallback] OR returned 0 models for {or_namespace}")
+        return None
+
+    print(f"[OR fallback] OR: {len(or_prices)} models for {or_namespace}")
+    yaml_models = load_yaml_prices(yaml_file)
+    print(f"[OR fallback] YAML: {len(yaml_models)} models in {yaml_file}")
+
+    # Note currency caveat for RMB providers
+    rmb_entries = [e for e in or_prices if e.get("native_currency") == "rmb"]
+    if rmb_entries:
+        print(
+            f"[OR fallback] NOTE: {len(rmb_entries)} model(s) are RMB-native; "
+            "OR quotes in USD (FX caveat, verify against console)."
+        )
+    tiered = [e for e in or_prices if e.get("tiered")]
+    if tiered:
+        print(f"[OR fallback] NOTE: {len(tiered)} model(s) have tiered overrides (using base price).")
+
+    result = diff_prices(or_prices, yaml_models)
+    # Annotate result with provenance
+    result["source"] = "openrouter"
+    result["or_namespace"] = or_namespace
+    print_report(f"{provider_name} [OR fallback: {or_namespace}]", result)
+    return result
 
 
 # ---------------------------------------------------------------------------
