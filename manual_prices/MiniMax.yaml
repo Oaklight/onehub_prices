@@ -4,7 +4,7 @@ models:
     # 模型定价(md)：https://platform.minimaxi.com/docs/guides/pricing-paygo.md
     # 模型列表：https://platform.minimaxi.com/docs/api-reference/text
 
-    # M3 系列 - 最新旗舰模型
+    # M3 系列 - 历史模型 (Historical; current flagship is M4)
     # 阶梯计价（标准，永久五折后）：
     #   ≤ 512k 输入: 2.10 元/M 输入, 8.40 元/M 输出, 0.42 元/M 缓存读取
     #   > 512k 输入: 4.20 元/M 输入, 16.80 元/M 输出, 0.84 元/M 缓存读取（限时限量供应）
@@ -15,6 +15,25 @@ models:
       output: 8.40 rmb / M
       extra_ratios:
         - cached_tokens: 0.42 rmb / M
+
+    # M4 系列 - 最新旗舰
+    MiniMax-M4:
+      input: 5 rmb / M
+      output: 20 rmb / M
+      extra_ratios:
+        - cached_tokens: 0.3 rmb / M
+
+    MiniMax-M4-Highspeed:
+      input: 10 rmb / M
+      output: 40 rmb / M
+      extra_ratios:
+        - cached_tokens: 0.6 rmb / M
+
+    MiniMax-M3.1-Flash:
+      input: 1 rmb / M
+      output: 4 rmb / M
+      extra_ratios:
+        - cached_tokens: 0.1 rmb / M
 
     # M2.7系列 - 旗舰模型
     MiniMax-M2.7:

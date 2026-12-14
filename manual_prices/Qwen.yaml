@@ -220,10 +220,10 @@ models:
       # 阶梯计价：0<Token≤32K: 0.001元输入/0.01元输出
       # 32K<Token≤128K: 0.0015元输入/0.015元输出
       # 128K<Token≤256K: 0.003元输入/0.03元输出
-      input: 0.0015 rmb / K # 取32k～128K价格
-      output: 0.015 rmb / K
+      input: 0.001 rmb / K # 取0～32K价格
+      output: 0.01 rmb / K
       extra_ratios:
-        - input_image_tokens: 0.0015 rmb / K # 图像输入与文本输入同价
+        - input_image_tokens: 0.001 rmb / K # 图像输入与文本输入同价
         - cached_tokens: 0.2
 
     qwen3-vl-flash:
@@ -246,10 +246,10 @@ models:
     # 通义千问OCR (qwen-vl-ocr-2025-11-20 基于 Qwen3-VL 架构)
     qwen-vl-ocr:
       aliases: qwen-vl-ocr-*
-      input: 0.0003 rmb / K # 2025-11-20后降价
-      output: 0.0005 rmb / K
+      input: 0.005 rmb / K # 5元/M = 0.005/K
+      output: 0.005 rmb / K
       extra_ratios:
-        - input_image_tokens: 0.0003 rmb / K # 图像输入与文本输入同价
+        - input_image_tokens: 0.005 rmb / K # 图像输入与文本输入同价
 
     # 数学模型
     qwen-math-plus:
@@ -282,8 +282,8 @@ models:
       # 32K<Token≤128K: 0.0015元输入/0.006元输出
       # 128K<Token≤256K: 0.0025元输入/0.01元输出
       # 256K<Token≤1M: 0.005元输入/0.025元输出
-      input: 0.0015 rmb / K # 取32k～128K价格，最为常用
-      output: 0.006 rmb / K
+      input: 0.001 rmb / K # 取0～32K价格
+      output: 0.004 rmb / K
       extra_ratios:
         - cached_tokens: 0.2
 

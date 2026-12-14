@@ -11,7 +11,23 @@ models:
       input: 2.00 usd / M
       output: 6.00 usd / M
       extra_ratios:
-        - cached_tokens: 0.50 usd / M
+        - cached_tokens: 0.30 usd / M
+
+    grok-4.7:
+      aliases:
+        - grok-4.7-latest
+      input: 2 usd / M
+      output: 6 usd / M
+      extra_ratios:
+        - cached_tokens: 0.5 usd / M
+
+    grok-4.6:
+      aliases:
+        - grok-4.6-latest
+      input: 2 usd / M
+      output: 6 usd / M
+      extra_ratios:
+        - cached_tokens: 0.5 usd / M
 
     # Grok 4.3
     grok-4.3:

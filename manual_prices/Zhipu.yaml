@@ -28,6 +28,38 @@ models:
       output: 26 rmb / M
       extra_ratios:
         - cached_tokens: 1.8 rmb / M
+
+    glm-5.4:
+      # 国际站 USD: $1.4/$4.4/$0.26 (国内未公布)
+      input: 1.4 usd / M
+      output: 4.4 usd / M
+      extra_ratios:
+        - cached_tokens: 0.26 usd / M
+
+    glm-5.3:
+      input: 1.4 usd / M
+      output: 4.4 usd / M
+      extra_ratios:
+        - cached_tokens: 0.26 usd / M
+
+    glm-5.3-flash:
+      input: 0.15 usd / M
+      output: 0.5 usd / M
+      extra_ratios:
+        - cached_tokens: 0.03 usd / M
+
+    glm-5.3-flashx:
+      input: 0.37 usd / M
+      output: 1.25 usd / M
+      extra_ratios:
+        - cached_tokens: 0.075 usd / M
+
+    glm-5.3-flashx-legal:
+      input: 0.37 usd / M
+      output: 1.25 usd / M
+      extra_ratios:
+        - cached_tokens: 0.075 usd / M
+
     glm-5:
       # 阶梯计价：[0,32K): 4元/M输入，18元/M输出，缓存1元/M
       # [32K+): 6元/M输入，22元/M输出，缓存1.5元/M

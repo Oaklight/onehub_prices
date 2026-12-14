@@ -12,17 +12,59 @@ models:
         - cached_tokens: 0.5 usd / M
         - input_image_tokens: 6.25 usd / M
     gpt-5.6-terra:
-      input: 2.5 usd / M
-      output: 15 usd / M
+      input: 2 usd / M
+      output: 12 usd / M
       extra_ratios:
-        - cached_tokens: 0.25 usd / M
+        - cached_tokens: 0.2 usd / M
         - input_image_tokens: 3.125 usd / M
     gpt-5.6-luna:
-      input: 1 usd / M
-      output: 6 usd / M
+      input: 0.2 usd / M
+      output: 1.2 usd / M
+      extra_ratios:
+        - cached_tokens: 0.02 usd / M
+        - input_image_tokens: 1.25 usd / M
+
+    # GPT-6 系列
+    gpt-6.3-astra:
+      input: 8 usd / M
+      output: 40 usd / M
+      extra_ratios:
+        - cached_tokens: 0.4 usd / M
+    gpt-6.2-astra:
+      input: 8 usd / M
+      output: 40 usd / M
+      extra_ratios:
+        - cached_tokens: 0.4 usd / M
+    gpt-6-astra:
+      input: 10 usd / M
+      output: 50 usd / M
+      extra_ratios:
+        - cached_tokens: 1 usd / M
+    gpt-6.2-sol:
+      input: 2 usd / M
+      output: 10 usd / M
       extra_ratios:
         - cached_tokens: 0.1 usd / M
-        - input_image_tokens: 1.25 usd / M
+    gpt-6.1-sol:
+      input: 2 usd / M
+      output: 10 usd / M
+      extra_ratios:
+        - cached_tokens: 0.1 usd / M
+    gpt-6-sol:
+      input: 2 usd / M
+      output: 10 usd / M
+      extra_ratios:
+        - cached_tokens: 0.2 usd / M
+    gpt-6.1-terra:
+      input: 1 usd / M
+      output: 5 usd / M
+      extra_ratios:
+        - cached_tokens: 0.05 usd / M
+    gpt-6-luna:
+      input: 0.1 usd / M
+      output: 0.5 usd / M
+      extra_ratios:
+        - cached_tokens: 0.01 usd / M
 
     # GPT-5.5 (2026-04-23, 1M context)
     # <272K context: standard pricing; >272K context: 2x input, 2x cached, 1.5x output
@@ -502,11 +544,6 @@ models:
       input: 1 usd / M
       output: 2 usd / M
     gpt-3.5-turbo-instruct:
-      input: 1.5 usd / M
-      output: 2 usd / M
-    gpt-3.5-turbo-0613:
-      aliases:
-        - gpt-3.5-0301
       input: 1.5 usd / M
       output: 2 usd / M
     gpt-3.5-turbo-16k-0613:
