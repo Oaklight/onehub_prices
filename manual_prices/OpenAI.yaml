@@ -577,14 +577,6 @@ models:
     gpt-3.5-turbo-instruct:
       input: 1.5 usd / M
       output: 2 usd / M
-    gpt-3.5-turbo-0613:
-      aliases:
-        - gpt-3.5-0301
-      input: 1.5 usd / M
-      output: 2 usd / M
-    gpt-3.5-turbo-16k-0613:
-      input: 3 usd / M
-      output: 4 usd / M
     davinci-002:
       input: 2 usd / M
       output: 2 usd / M

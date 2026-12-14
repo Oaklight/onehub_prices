@@ -61,6 +61,32 @@ models:
       extra_ratios:
         - cached_tokens: 0.07 rmb / M
 
+    # via OpenRouter USD — OR namespace xiaomi (official RMB unavailable 2026-12-14)
+    mimo-v2.6-flash:
+      # via OpenRouter USD
+      input: 0.14 usd / M
+      output: 0.28 usd / M
+      extra_ratios:
+        - cached_tokens: 0.0028 usd / M
+    mimo-v2.6-flash-mopd:
+      # via OpenRouter USD
+      input: 0.5 usd / M
+      output: 1 usd / M
+      extra_ratios:
+        - cached_tokens: 0.05 usd / M
+    mimo-v2.6-pro:
+      # via OpenRouter USD
+      input: 0.435 usd / M
+      output: 0.87 usd / M
+      extra_ratios:
+        - cached_tokens: 0.0036 usd / M
+    mimo-v2.6-pro-ultraspeed:
+      # via OpenRouter USD
+      input: 4.35 usd / M
+      output: 8.7 usd / M
+      extra_ratios:
+        - cached_tokens: 0.036 usd / M
+
     # =========================== 已下线 ===========================
 
     # MiMo-V2.5-ASR - 语音识别模型（官方定价页已移除）

@@ -164,6 +164,32 @@ models:
       input: 0.7 rmb / M
       output: 0.7 rmb / M
 
+    # via OpenRouter USD — OR namespace tencent (official RMB unavailable 2026-12-14)
+    hy4:
+      # via OpenRouter USD — distinct from hy4-preview (6/18 rmb)
+      input: 0.417 usd / M
+      output: 1.2505 usd / M
+      extra_ratios:
+        - cached_tokens: 0.021 usd / M
+    hy4-flash:
+      # via OpenRouter USD
+      input: 0.07 usd / M
+      output: 0.281 usd / M
+      extra_ratios:
+        - cached_tokens: 0.003 usd / M
+    hy-mt2-1.8b:
+      # via OpenRouter USD
+      input: 0.044 usd / M
+      output: 0.177 usd / M
+    hy-mt2-30b-a3b:
+      # via OpenRouter USD
+      input: 0.074 usd / M
+      output: 0.295 usd / M
+    hy-mt2-7b:
+      # via OpenRouter USD
+      input: 0.074 usd / M
+      output: 0.295 usd / M
+
     # =========================== 已下线 ===========================
 
     # Tencent HY 2.0 系列 (已于 2026-06-22 下线)

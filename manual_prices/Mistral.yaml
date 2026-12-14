@@ -127,6 +127,40 @@ models:
       input: 2 usd / M
       output: 6 usd / M
 
+    # OR-sourced new models (via OpenRouter USD, official CNY unavailable 2026-12-14)
+    mistral-large-4-0:
+      # via OpenRouter USD
+      input: 0.7 usd / M
+      output: 2.1 usd / M
+      extra_ratios:
+        - cached_tokens: 0.07 usd / M
+    mistral-nemo:
+      # via OpenRouter USD — overrides mistral-nemo* wildcard (0.15/0.15) with exact pricing
+      input: 0.029 usd / M
+      output: 0.03 usd / M
+    mistral-small-24b-instruct-2501:
+      # via OpenRouter USD
+      input: 0.05 usd / M
+      output: 0.08 usd / M
+    mistral-small-3.1-24b-instruct:
+      # via OpenRouter USD
+      input: 0.351 usd / M
+      output: 0.555 usd / M
+    mistral-small-3.2-24b-instruct:
+      # via OpenRouter USD
+      input: 0.075 usd / M
+      output: 0.2 usd / M
+    pixtral-large-2502:
+      # via OpenRouter USD — explicit version of pixtral-large* wildcard
+      input: 2 usd / M
+      output: 6 usd / M
+    voxtral-small-24b-2507:
+      # via OpenRouter USD
+      input: 0.1 usd / M
+      output: 0.3 usd / M
+      extra_ratios:
+        - cached_tokens: 0.01 usd / M
+
     # =========================== deprecated ===========================
     mistral-small-2506:
       # Mistral Small 3.2 - deprecated 4/30/2026, replaced by Mistral Small 4

@@ -223,6 +223,20 @@ models:
       # 图生视频，5秒视频消耗1积分，1元/积分
       output: 1 rmb / video
 
+    # via OpenRouter USD (official RMB unavailable 2026-12-14)
+    ernie-5.5-flash-preview:
+      # via OpenRouter USD — official RMB price not yet published
+      input: 0.28 usd / M
+      output: 1.13 usd / M
+      extra_ratios:
+        - cached_tokens: 0.028 usd / M
+    ernie-light-dt-1.0-intl:
+      # via OpenRouter USD — official RMB price not yet published
+      input: 1.13 usd / M
+      output: 3.94 usd / M
+      extra_ratios:
+        - cached_tokens: 0.113 usd / M
+
     # =========================== 已下线 ===========================
     ernie-4.5-vl-28b-a3b:
       input: 0.001 rmb / K
