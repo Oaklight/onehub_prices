@@ -1260,7 +1260,8 @@
                 <div class="price-mode-section">
                     <span class="price-mode-label" data-i18n="priceMode.label"></span>
                     <div class="segmented-control">
-                        <button class="seg-btn active" data-mode="ratio" data-i18n="priceMode.ratio"></button>
+                        <button class="seg-btn active" data-mode="native" data-i18n="priceMode.native"></button>
+                        <button class="seg-btn" data-mode="ratio" data-i18n="priceMode.ratio"></button>
                         <button class="seg-btn" data-mode="cny" data-i18n="priceMode.cny"></button>
                         <button class="seg-btn" data-mode="usd" data-i18n="priceMode.usd"></button>
                     </div>
@@ -1644,12 +1645,13 @@ python src/sync_pricing.py [--json_url=...]</code></pre>
             'tab.prices': '价格列表', 'tab.channels': '渠道列表', 'tab.help': '使用说明',
             'search.placeholder': '搜索模型名称... (支持模糊匹配，如：kimi k2 或 kimi-k2)',
             'filter.allChannels': '所有渠道类型', 'filter.allTypes': '所有类型', 'filter.clear': '清除筛选',
-            'priceMode.label': '价格显示模式:', 'priceMode.ratio': '倍率',
+            'priceMode.label': '价格显示模式:', 'priceMode.native': '原生货币', 'priceMode.ratio': '倍率',
             'priceMode.cny': '人民币 CNY', 'priceMode.usd': '美元 USD',
-            'priceMode.notice': '注意：价格计算以倍率为准，人民币及美元计价为从倍率反算得出，可能存在浮点数精度问题（如实际 8 元显示为 7.998）',
+            'priceMode.notice': '原生货币按各厂商实际报价展示；倍率为 one-hub 计费倍率（美元 1 倍率 = $2/1M，人民币 1 倍率 = ¥14/1M）。厂商各自定价，跨币种换算仅供参考。',
             'stats.total': '总模型数:', 'stats.filtered': '显示结果:', 'stats.updated': '最后更新:',
             'table.model': '模型名称', 'table.type': '类型', 'table.channel': '渠道类型',
             'table.inputRatio': '输入倍率', 'table.outputRatio': '输出倍率',
+            'table.inputNative': '输入价格 (原生)', 'table.outputNative': '输出价格 (原生)',
             'table.inputCNY': '输入价格 (¥/1M)', 'table.outputCNY': '输出价格 (¥/1M)',
             'table.inputUSD': '输入价格 ($/1M)', 'table.outputUSD': '输出价格 ($/1M)',
             'table.extra': '额外费率 (相对输入)',
@@ -1662,12 +1664,13 @@ python src/sync_pricing.py [--json_url=...]</code></pre>
             'tab.prices': 'Prices', 'tab.channels': 'Channels', 'tab.help': 'Help',
             'search.placeholder': 'Search model names... (fuzzy matching supported, e.g.: kimi k2 or kimi-k2)',
             'filter.allChannels': 'All Channels', 'filter.allTypes': 'All Types', 'filter.clear': 'Clear Filters',
-            'priceMode.label': 'Price Mode:', 'priceMode.ratio': 'Ratio',
+            'priceMode.label': 'Price Mode:', 'priceMode.native': 'Native', 'priceMode.ratio': 'Ratio',
             'priceMode.cny': 'CNY', 'priceMode.usd': 'USD',
-            'priceMode.notice': 'Note: Price calculations are based on ratios. CNY and USD prices are derived from ratios and may have floating-point precision issues.',
+            'priceMode.notice': 'Native shows the price as the vendor quotes it. Ratio is the one-hub billing multiplier (USD 1 ratio = $2/1M, CNY 1 ratio = ¥14/1M). Vendors price each market independently; cross-currency figures are indicative only.',
             'stats.total': 'Total:', 'stats.filtered': 'Showing:', 'stats.updated': 'Updated:',
             'table.model': 'Model', 'table.type': 'Type', 'table.channel': 'Channel',
             'table.inputRatio': 'Input Ratio', 'table.outputRatio': 'Output Ratio',
+            'table.inputNative': 'Input Price (native)', 'table.outputNative': 'Output Price (native)',
             'table.inputCNY': 'Input (¥/1M)', 'table.outputCNY': 'Output (¥/1M)',
             'table.inputUSD': 'Input ($/1M)', 'table.outputUSD': 'Output ($/1M)',
             'table.extra': 'Extra Rates (vs Input)',
@@ -1739,7 +1742,7 @@ python src/sync_pricing.py [--json_url=...]</code></pre>
             this.filteredData = [];
             this.channelTypes = new Set();
             this.ownedByData = {};
-            this.priceMode = 'ratio';
+            this.priceMode = 'native';
             this.SCALE_FACTOR_CNY = 0.014;
             this.SCALE_FACTOR_USD = 0.002;
             this.selectedChannelValue = '';
@@ -2049,7 +2052,7 @@ python src/sync_pricing.py [--json_url=...]</code></pre>
                 if (item.extra_ratios) {
                     extraHtml = '<div class="extra-ratios">' + Object.entries(item.extra_ratios).map(([key, val]) => {
                         const actual = item.input * val;
-                        return `<span class="ratio-item">${key}: ${this.formatPrice(actual)} (${val}x)</span>`;
+                        return `<span class="ratio-item">${key}: ${this.formatPrice(actual, item)} (${val}x)</span>`;
                     }).join('') + '</div>';
                 }
 
@@ -2057,8 +2060,8 @@ python src/sync_pricing.py [--json_url=...]</code></pre>
                     <td><span class="model-name">${modelHtml}</span></td>
                     <td><span class="type-badge type-${item.type}">${item.type}</span></td>
                     <td><div class="channel-display">${channelInfo && channelInfo.icon ? `<img src="${channelInfo.icon}" alt="${channelName}" class="channel-icon-small" onerror="this.style.display='none'">` : ''}<span class="channel-name">${channelName}</span><span class="channel-id-text">(${item.channel_type})</span></div></td>
-                    <td><span class="price ${item.input === 0 ? 'zero' : ''}">${this.formatPrice(item.input)}</span></td>
-                    <td><span class="price ${item.output === 0 ? 'zero' : ''}">${this.formatPrice(item.output)}</span></td>
+                    <td><span class="price ${item.input === 0 ? 'zero' : ''}">${this.formatPrice(item.input, item)}</span></td>
+                    <td><span class="price ${item.output === 0 ? 'zero' : ''}">${this.formatPrice(item.output, item)}</span></td>
                     <td>${extraHtml}</td>`;
 
                 this.tableBody.appendChild(row);
@@ -2071,13 +2074,38 @@ python src/sync_pricing.py [--json_url=...]</code></pre>
             this.renderTable();
         }
 
-        convertPrice(price, mode) {
+        // Stored ratios are price ÷ 2 (USD) or price ÷ 14 (CNY) at finite
+        // precision.  Multiplying back leaves artifacts: 5 rmb/M shows as
+        // 4.99996, 1.2 as 1.19994, 0.1 as 0.09996.  Snap to the shortest
+        // decimal within the quantization tolerance (7e-5 CNY, 1e-5 USD),
+        // and never move more than 1% of the value.
+        formatDerived(value, tolerance) {
+            if (!isFinite(value)) return '-';
+            if (value === 0) return '0';
+            const limit = Math.min(tolerance, Math.abs(value) * 0.01);
+            for (let digits = 0; digits <= 8; digits++) {
+                const candidate = Number(value.toFixed(digits));
+                if (Math.abs(candidate - value) <= limit) return String(candidate);
+            }
+            return String(Number(value.toFixed(8)));
+        }
+
+        convertPrice(price, mode, item) {
             if (price === 0) return t('free');
             switch (mode) {
-                case 'ratio': return price.toFixed(5);
-                case 'cny': return `¥${(price * this.SCALE_FACTOR_CNY * 1000).toFixed(6)}`;
-                case 'usd': return `$${(price * this.SCALE_FACTOR_USD * 1000).toFixed(6)}`;
-                default: return price.toFixed(5);
+                case 'native': {
+                    // Show the vendor's own quote; each market is priced
+                    // independently, so we never invent a counterpart here.
+                    const currency = (item && item.currency) || 'usd';
+                    const scale = currency === 'rmb' ? this.SCALE_FACTOR_CNY : this.SCALE_FACTOR_USD;
+                    const symbol = currency === 'rmb' ? '¥' : '$';
+                    const tolerance = currency === 'rmb' ? 1e-4 : 2e-5;
+                    return `${symbol}${this.formatDerived(price * scale * 1000, tolerance)}`;
+                }
+                case 'ratio': return String(price);
+                case 'cny': return `¥${this.formatDerived(price * this.SCALE_FACTOR_CNY * 1000, 1e-4)}`;
+                case 'usd': return `$${this.formatDerived(price * this.SCALE_FACTOR_USD * 1000, 2e-5)}`;
+                default: return String(price);
             }
         }
 
@@ -2096,6 +2124,10 @@ python src/sync_pricing.py [--json_url=...]</code></pre>
 
             if (thInput && thOutput) {
                 switch (this.priceMode) {
+                    case 'native':
+                        thInput.textContent = t('table.inputNative');
+                        thOutput.textContent = t('table.outputNative');
+                        break;
                     case 'ratio':
                         thInput.textContent = t('table.inputRatio');
                         thOutput.textContent = t('table.outputRatio');
@@ -2112,7 +2144,7 @@ python src/sync_pricing.py [--json_url=...]</code></pre>
             }
         }
 
-        formatPrice(price) { return this.convertPrice(price, this.priceMode); }
+        formatPrice(price, item) { return this.convertPrice(price, this.priceMode, item); }
 
         escapeHtml(text) {
             const d = document.createElement('div');
