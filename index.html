@@ -1797,16 +1797,17 @@ python src/sync_pricing.py [--json_url=...]</code></pre>
 
         // Data sources, tried in order. raw.githubusercontent.com is often
         // unreachable from mainland China, which used to leave the table on
-        // the built-in sample data; jsDelivr and its mirror are reachable.
+        // the built-in sample data. jsdmirror has a 5-minute cache (freshest),
+        // jsDelivr a longer one; both set CORS *.
         static PRICE_SOURCES = [
-            'https://cdn.jsdelivr.net/gh/Oaklight/onehub_prices@prices/oneapi_prices.json',
             'https://cdn.jsdmirror.com/gh/Oaklight/onehub_prices@prices/oneapi_prices.json',
+            'https://cdn.jsdelivr.net/gh/Oaklight/onehub_prices@prices/oneapi_prices.json',
             'https://raw.githubusercontent.com/Oaklight/onehub_prices/prices/oneapi_prices.json'
         ];
 
         static OWNEDBY_SOURCES = [
-            'https://cdn.jsdelivr.net/gh/Oaklight/onehub_prices@prices/ownedby.json',
             'https://cdn.jsdmirror.com/gh/Oaklight/onehub_prices@prices/ownedby.json',
+            'https://cdn.jsdelivr.net/gh/Oaklight/onehub_prices@prices/ownedby.json',
             'https://raw.githubusercontent.com/Oaklight/onehub_prices/prices/ownedby.json'
         ];
 
