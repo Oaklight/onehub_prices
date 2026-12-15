@@ -57,18 +57,11 @@
       "output": 0.0
     },
     {
-      "model": "MiniMaxAI/MiniMax-H3",
-      "type": "times",
+      "model": "MiniMaxAI/MiniMax-M2.5",
+      "type": "tokens",
       "channel_type": 45,
-      "input": 0.0,
-      "output": 0.0
-    },
-    {
-      "model": "OpenMOSS-Team/MOSS-Image",
-      "type": "times",
-      "channel_type": 45,
-      "input": 0.0,
-      "output": 0.0
+      "input": 0.15,
+      "output": 0.6
     },
     {
       "model": "PaddlePaddle/PaddleOCR-VL-1.5",
@@ -90,6 +83,13 @@
       "channel_type": 45,
       "input": 0.005,
       "output": 0.0
+    },
+    {
+      "model": "Pro/MiniMaxAI/MiniMax-M2.5",
+      "type": "tokens",
+      "channel_type": 45,
+      "input": 0.15,
+      "output": 0.6
     },
     {
       "model": "Pro/Qwen/Qwen2.5-7B-Instruct",
@@ -132,6 +132,13 @@
       "channel_type": 45,
       "input": 0.46429,
       "output": 1.92857
+    },
+    {
+      "model": "Pro/zai-org/GLM-5.1",
+      "type": "tokens",
+      "channel_type": 45,
+      "input": 0.42857,
+      "output": 2.0
     },
     {
       "model": "Qwen/Qwen-Image",
@@ -218,13 +225,6 @@
       "output": 0.0
     },
     {
-      "model": "Qwen/Qwen3-ASR-1.7B",
-      "type": "tokens",
-      "channel_type": 45,
-      "input": 0.0,
-      "output": 0.0
-    },
-    {
       "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
       "type": "tokens",
       "channel_type": 45,
@@ -302,6 +302,13 @@
       "output": 0.2
     },
     {
+      "model": "Qwen/Qwen3-VL-30B-A3B-Thinking",
+      "type": "tokens",
+      "channel_type": 45,
+      "input": 0.05,
+      "output": 0.2
+    },
+    {
       "model": "Qwen/Qwen3-VL-32B-Instruct",
       "type": "tokens",
       "channel_type": 45,
@@ -344,6 +351,13 @@
       "output": 0.0
     },
     {
+      "model": "Qwen/Qwen3.5-122B-A10B",
+      "type": "tokens",
+      "channel_type": 45,
+      "input": 0.14286,
+      "output": 1.14286
+    },
+    {
       "model": "Qwen/Qwen3.5-27B",
       "type": "tokens",
       "channel_type": 45,
@@ -356,6 +370,13 @@
       "channel_type": 45,
       "input": 0.11429,
       "output": 0.91429
+    },
+    {
+      "model": "Qwen/Qwen3.5-397B-A17B",
+      "type": "tokens",
+      "channel_type": 45,
+      "input": 0.14286,
+      "output": 0.08571
     },
     {
       "model": "Qwen/Qwen3.5-4B",
@@ -386,13 +407,6 @@
       "output": 0.91429
     },
     {
-      "model": "Qwen/Qwen3.8-27B",
-      "type": "tokens",
-      "channel_type": 45,
-      "input": 0.12857,
-      "output": 1.02857
-    },
-    {
       "model": "THUDM/GLM-4-32B-0414",
       "type": "tokens",
       "channel_type": 45,
@@ -414,6 +428,13 @@
       "output": 0.0
     },
     {
+      "model": "TeleAI/TeleSpeechASR",
+      "type": "tokens",
+      "channel_type": 45,
+      "input": 0.0,
+      "output": 0.0
+    },
+    {
       "model": "Tongyi-MAI/Z-Image",
       "type": "times",
       "channel_type": 45,
@@ -428,53 +449,25 @@
       "output": 0.1
     },
     {
-      "model": "XingChenAGI/Xing-Audio4.0-ASR-Preview",
-      "type": "tokens",
+      "model": "Wan-AI/Wan2.2-I2V-A14B",
+      "type": "times",
       "channel_type": 45,
-      "input": 0.0,
-      "output": 0.0
+      "input": 2.0,
+      "output": 2.0
     },
     {
-      "model": "XingChenAGI/Xing4.0-29B",
-      "type": "tokens",
+      "model": "Wan-AI/Wan2.2-T2V-A14B",
+      "type": "times",
       "channel_type": 45,
-      "input": 0.0,
-      "output": 0.0
+      "input": 2.0,
+      "output": 2.0
     },
     {
-      "model": "XingChenAGI/Xing4.1-Preview",
-      "type": "tokens",
+      "model": "baidu/ERNIE-Image-Turbo",
+      "type": "times",
       "channel_type": 45,
-      "input": 0.0,
-      "output": 0.0
-    },
-    {
-      "model": "XingChenAGI/XingChenASR-Diarize-V3.0",
-      "type": "tokens",
-      "channel_type": 45,
-      "input": 0.0,
-      "output": 0.0
-    },
-    {
-      "model": "XingChenAGI/XingChenASR-V3.2",
-      "type": "tokens",
-      "channel_type": 45,
-      "input": 0.0,
-      "output": 0.0
-    },
-    {
-      "model": "XingChenAGI/XingChenASR-V3.2-Ultra",
-      "type": "tokens",
-      "channel_type": 45,
-      "input": 0.0,
-      "output": 0.0
-    },
-    {
-      "model": "XingChenAGI/XingChenGSR-V1.0",
-      "type": "tokens",
-      "channel_type": 45,
-      "input": 0.0,
-      "output": 0.0
+      "input": 0.11,
+      "output": 0.11
     },
     {
       "model": "deepseek-ai/DeepSeek-OCR",
@@ -533,13 +526,6 @@
       "output": 1.71429
     },
     {
-      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "type": "tokens",
-      "channel_type": 45,
-      "input": 0.14286,
-      "output": 0.57143
-    },
-    {
       "model": "fnlp/MOSS-TTSD-v0.5",
       "type": "tokens",
       "channel_type": 45,
@@ -552,6 +538,13 @@
       "channel_type": 45,
       "input": 0.07143,
       "output": 0.28571
+    },
+    {
+      "model": "inclusionAI/Ling-mini-2.0",
+      "type": "tokens",
+      "channel_type": 45,
+      "input": 0.03571,
+      "output": 0.14286
     },
     {
       "model": "meituan-longcat/LongCat-2.0",
@@ -568,6 +561,27 @@
       "output": 1.92857
     },
     {
+      "model": "nex-agi/Nex-N2-Pro",
+      "type": "tokens",
+      "channel_type": 45,
+      "input": 0.125,
+      "output": 0.5
+    },
+    {
+      "model": "stepfun-ai/Step-3.5-Flash",
+      "type": "tokens",
+      "channel_type": 45,
+      "input": 0.05,
+      "output": 0.15
+    },
+    {
+      "model": "tencent/Hunyuan-A13B-Instruct",
+      "type": "tokens",
+      "channel_type": 45,
+      "input": 0.07143,
+      "output": 0.28571
+    },
+    {
       "model": "tencent/Hunyuan-MT-7B",
       "type": "tokens",
       "channel_type": 45,
@@ -575,14 +589,14 @@
       "output": 0.0
     },
     {
-      "model": "tencent/Hy4-preview",
+      "model": "zai-org/GLM-4.5-Air",
       "type": "tokens",
       "channel_type": 45,
-      "input": 0.42857,
-      "output": 1.28571
+      "input": 0.07143,
+      "output": 0.42857
     },
     {
-      "model": "zai-org/GLM-4.5-Air",
+      "model": "zai-org/GLM-4.5V",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.07143,
@@ -594,21 +608,7 @@
       "channel_type": 45,
       "input": 0.42857,
       "output": 2.0
-    },
-    {
-      "model": "zai-org/GLM-5.3",
-      "type": "tokens",
-      "channel_type": 45,
-      "input": 0.42857,
-      "output": 2.0
-    },
-    {
-      "model": "zai-org/GLM-5.3-Flash",
-      "type": "tokens",
-      "channel_type": 45,
-      "input": 0.0,
-      "output": 0.0
     }
   ],
-  "updated_at": "2026-11-30T05:17:10Z"
+  "updated_at": "2026-07-01T09:07:59Z"
 }
