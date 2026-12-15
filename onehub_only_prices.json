@@ -3579,34 +3579,34 @@
       "model": "glm-5.3",
       "type": "tokens",
       "channel_type": 16,
-      "input": 0.7,
-      "output": 2.2,
+      "input": 0.57142857,
+      "output": 2.0,
       "extra_ratios": {
-        "cached_tokens": 0.18571429
+        "cached_tokens": 0.25
       },
-      "currency": "usd"
+      "currency": "rmb"
     },
     {
       "model": "glm-5.3-flash",
       "type": "tokens",
       "channel_type": 16,
-      "input": 0.075,
-      "output": 0.25,
+      "input": 0.05714286,
+      "output": 0.2,
       "extra_ratios": {
-        "cached_tokens": 0.2
+        "cached_tokens": 0.2875
       },
-      "currency": "usd"
+      "currency": "rmb"
     },
     {
       "model": "glm-5.3-flashx",
       "type": "tokens",
       "channel_type": 16,
-      "input": 0.185,
-      "output": 0.625,
+      "input": 0.14285714,
+      "output": 0.5,
       "extra_ratios": {
-        "cached_tokens": 0.2027027
+        "cached_tokens": 0.285
       },
-      "currency": "usd"
+      "currency": "rmb"
     },
     {
       "model": "glm-5.3-flashx-legal",
@@ -3623,12 +3623,12 @@
       "model": "glm-5.4",
       "type": "tokens",
       "channel_type": 16,
-      "input": 0.7,
-      "output": 2.2,
+      "input": 0.57142857,
+      "output": 2.0,
       "extra_ratios": {
-        "cached_tokens": 0.18571429
+        "cached_tokens": 0.25
       },
-      "currency": "usd"
+      "currency": "rmb"
     },
     {
       "model": "glm-5v-turbo",
@@ -7232,8 +7232,8 @@
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.15,
-      "output": 0.6,
+      "input": 0.25,
+      "output": 1.1,
       "currency": "usd"
     },
     {
@@ -8280,8 +8280,8 @@
       "model": "qwen/qwen3.5-9b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0425,
-      "output": 0.0625,
+      "input": 0.0375,
+      "output": 0.0555,
       "currency": "usd"
     },
     {
@@ -8328,8 +8328,8 @@
       "model": "qwen/qwen3.6-35b-a3b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.06,
-      "output": 0.45,
+      "input": 0.0585,
+      "output": 0.439,
       "currency": "usd"
     },
     {
@@ -10584,6 +10584,28 @@
       "currency": "rmb"
     },
     {
+      "model": "kimi-k3.1-pro",
+      "type": "tokens",
+      "channel_type": 29,
+      "input": 0.92857143,
+      "output": 4.85714286,
+      "extra_ratios": {
+        "cached_tokens": 0.1
+      },
+      "currency": "rmb"
+    },
+    {
+      "model": "kimi-k3.1-pro-highspeed",
+      "type": "tokens",
+      "channel_type": 29,
+      "input": 1.85714286,
+      "output": 9.71428571,
+      "extra_ratios": {
+        "cached_tokens": 0.05
+      },
+      "currency": "rmb"
+    },
+    {
       "model": "kimi-latest",
       "type": "tokens",
       "channel_type": 29,
@@ -11459,6 +11481,30 @@
       "currency": "rmb"
     },
     {
+      "model": "hy-mt3-lite",
+      "type": "tokens",
+      "channel_type": 40,
+      "input": 0.02142857,
+      "output": 0.08571429,
+      "currency": "rmb"
+    },
+    {
+      "model": "hy-mt3-plus",
+      "type": "tokens",
+      "channel_type": 40,
+      "input": 0.03571429,
+      "output": 0.14285714,
+      "currency": "rmb"
+    },
+    {
+      "model": "hy-mt3-pro",
+      "type": "tokens",
+      "channel_type": 40,
+      "input": 0.03571429,
+      "output": 0.14285714,
+      "currency": "rmb"
+    },
+    {
       "model": "hy-role",
       "type": "tokens",
       "channel_type": 40,
@@ -11508,23 +11554,23 @@
       "model": "hy4",
       "type": "tokens",
       "channel_type": 40,
-      "input": 0.2085,
-      "output": 0.62525,
+      "input": 0.42857143,
+      "output": 1.28571429,
       "extra_ratios": {
-        "cached_tokens": 0.05035971
+        "cached_tokens": 0.05
       },
-      "currency": "usd"
+      "currency": "rmb"
     },
     {
       "model": "hy4-flash",
       "type": "tokens",
       "channel_type": 40,
-      "input": 0.035,
-      "output": 0.1405,
+      "input": 0.03571429,
+      "output": 0.14285714,
       "extra_ratios": {
-        "cached_tokens": 0.04285714
+        "cached_tokens": 0.04
       },
-      "currency": "usd"
+      "currency": "rmb"
     },
     {
       "model": "hy4-preview",
