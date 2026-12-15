@@ -2096,11 +2096,14 @@ python src/sync_pricing.py [--json_url=...]</code></pre>
                 case 'native': {
                     // Show the vendor's own quote; each market is priced
                     // independently, so we never invent a counterpart here.
-                    const currency = (item && item.currency) || 'usd';
+                    // A missing currency is marked with ≈ and assumed USD.
+                    const declared = item && item.currency;
+                    const currency = declared || 'usd';
                     const scale = currency === 'rmb' ? this.SCALE_FACTOR_CNY : this.SCALE_FACTOR_USD;
                     const symbol = currency === 'rmb' ? '¥' : '$';
                     const tolerance = currency === 'rmb' ? 1e-4 : 2e-5;
-                    return `${symbol}${this.formatDerived(price * scale * 1000, tolerance)}`;
+                    const approx = declared ? '' : '≈';
+                    return `${approx}${symbol}${this.formatDerived(price * scale * 1000, tolerance)}`;
                 }
                 case 'ratio': return String(price);
                 case 'cny': return `¥${this.formatDerived(price * this.SCALE_FACTOR_CNY * 1000, 1e-4)}`;
