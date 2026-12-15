@@ -86,6 +86,7 @@ if __name__ == "__main__":
                     "channel_type": siliconflow_channel_type,
                     "input": round_to_five(model_price / 1000 / SCALE_FACTOR_CNY),
                     "output": round_to_five(model_price / 1000 / SCALE_FACTOR_CNY),
+                    "currency": "rmb",
                 }
                 print(
                     f"Model Name: {model_name}, Completion Price: {model_price} {model_price_unit}, Prompt Price: {model_price} {model_price_unit}"
@@ -97,6 +98,7 @@ if __name__ == "__main__":
                     "channel_type": siliconflow_channel_type,
                     "input": round_to_five(model_price),
                     "output": round_to_five(model_price),
+                    "currency": "rmb",
                 }
                 print(
                     f"Model Name: {model_name}, Pricing: {model_price} {model_price_unit}"

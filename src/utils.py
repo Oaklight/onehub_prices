@@ -10,9 +10,20 @@ SCALE_FACTOR_CNY = 0.014
 SCALE_FACTOR_USD = 0.002
 
 
+def round_ratio(num: float, digits: int = 8) -> float:
+    """Round a normalized price ratio.
+
+    Ratios are stored at 8 decimal places.  The old 5-place rounding turned
+    a CNY price of 5 rmb/M (ratio 5/14) into 0.35714, which displays back as
+    4.99996; 8 places keep the round-trip within 1e-7.
+    """
+    factor = 10**digits
+    return round(num * factor) / factor
+
+
 def round_to_five(num: float) -> float:
-    """Round number to 5 decimal places for better precision display."""
-    return round(num * 100000) / 100000
+    """Backward-compatible alias for :func:`round_ratio` (now 8 decimals)."""
+    return round_ratio(num)
 
 
 def fetch_and_sort_models(
@@ -362,8 +373,33 @@ def process_extra_ratios(
     return result
 
 
+def _entry_currency(model_info: dict) -> str | None:
+    """The currency a YAML entry is quoted in ("rmb", "usd" or ``None``).
+
+    The stored price keeps its source currency; the site shows it natively
+    because each provider picks its own nice numbers per market (Zhipu's
+    8/28/2 CNY vs $1.4/$4.4/$0.26 imply different implied FX per row).
+    """
+    parts = [str(model_info.get(k, "")) for k in ("input", "output", "type")]
+    for item in model_info.get("extra_ratios") or []:
+        if isinstance(item, dict):
+            parts.extend(str(v) for v in item.values())
+    blob = " ".join(parts).lower()
+    if "rmb" in blob:
+        return "rmb"
+    if "usd" in blob:
+        return "usd"
+    return None
+
+
 def create_model_entry(
-    model_name, model_type, channel_type, input_price, output_price, extra_ratios=None
+    model_name,
+    model_type,
+    channel_type,
+    input_price,
+    output_price,
+    extra_ratios=None,
+    currency=None,
 ):
     """创建模型条目字典。"""
     entry = {
@@ -377,6 +413,8 @@ def create_model_entry(
         entry["extra_ratios"] = process_extra_ratios(
             extra_ratios, input_price, output_price
         )
+    if currency:
+        entry["currency"] = currency
     return entry
 
 
@@ -436,6 +474,8 @@ def yaml_to_json(directory_path: str, file_name: str = None) -> dict:
 
             # 如果模型提供了type，则使用模型信息。否则使用默认值。
             model_type = model_info.get("type", model_type_default)
+            # 保留原始计价货币，供前端按原生货币展示
+            currency = _entry_currency(model_info)
 
             # 添加主模型条目
             json_data["data"].append(
@@ -446,6 +486,7 @@ def yaml_to_json(directory_path: str, file_name: str = None) -> dict:
                     input_price,
                     output_price,
                     model_info.get("extra_ratios", None),
+                    currency,
                 )
             )
 
@@ -465,6 +506,7 @@ def yaml_to_json(directory_path: str, file_name: str = None) -> dict:
                             output_price,
                             # 确保别名也包含额外的比率信息
                             model_info.get("extra_ratios", None),
+                            currency,
                         )
                     )
 

@@ -166,6 +166,7 @@ def fetch_or_pricing_for_provider(
                 "source": "openrouter",
                 "type": "tokens",
                 "channel_type": resolved_ct,
+                "currency": "usd",
             }
             if prompt_f is not None:
                 entry["input"] = _internal_price(prompt_f)

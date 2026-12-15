@@ -36,6 +36,7 @@ if __name__ == "__main__":
                     "channel_type": openrouter_channel_type,
                     "input": input_price,
                     "output": output_price,
+                    "currency": "usd",
                 }
                 openrouter_price_json.append(price_data)
                 print(
