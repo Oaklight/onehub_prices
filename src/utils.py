@@ -63,27 +63,64 @@ def fetch_and_sort_models(
         raise httpclient.HttpClientError(f"An HTTP error occurred: {e}")
 
 
+def _project_root() -> str:
+    """Project root (parent of ``src/``), or cwd when run from elsewhere."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    return os.path.dirname(here)
+
+
+def _load_ownedby_local() -> Dict:
+    """Load the channel mapping from the committed ownedby snapshots.
+
+    Merges ``ownedby.json`` and ``ownedby_manual.json`` (manual wins) so the
+    price build keeps working when the OneAPI instance is unreachable.
+    """
+    mapping: Dict[str, int] = {}
+    for fname in ("ownedby.json", "ownedby_manual.json"):
+        for base in (_project_root(), os.getcwd()):
+            fpath = os.path.join(base, fname)
+            if not os.path.exists(fpath):
+                continue
+            try:
+                with open(fpath, encoding="utf-8") as f:
+                    data = json.load(f)
+                for key, value in data.get("data", {}).items():
+                    name = value.get("name") if isinstance(value, dict) else None
+                    if name:
+                        mapping[name] = int(key)
+            except (json.JSONDecodeError, KeyError, ValueError, OSError):
+                continue
+            break
+    if mapping:
+        return mapping
+    raise FileNotFoundError(
+        "no local ownedby mapping (tried ownedby.json + ownedby_manual.json)"
+    )
+
+
 def get_channel_id_mapping(save_to_file: bool = False) -> Dict:
     """
-    Fetches channel ID mapping data from an external API, optionally saves it to a file,
-    and returns a processed mapping.
+    Read the channel ID mapping from OneAPI, falling back to local snapshots.
+
+    The OneAPI instance may be decommissioned; when the remote call fails the
+    committed ``ownedby.json`` + ``ownedby_manual.json`` are used instead so
+    that ``yaml_to_json`` / ``merge_prices.py`` keep producing price JSON.
 
     Parameters:
-    save_to_file (bool): Whether to save the sorted data to a JSON file.
+        save_to_file (bool): Whether to refresh ``ownedby.json`` from the
+            remote. A failed refresh leaves the existing file untouched.
 
     Returns:
-    dict: A mapping of channel names to IDs.
+        dict: A mapping of channel names to IDs (read mode only).
 
     Raises:
-    httpclient.HttpClientError: For API request errors.
-    KeyError, ValueError: For errors while processing the data.
+        httpclient.HttpClientError: For API request errors when no local
+            fallback is available.
     """
+    remote_url = "https://oneapi.service.oaklight.cn/api/ownedby"
     try:
-        # Fetch data from the API
-        response = httpclient.get("https://oneapi.service.oaklight.cn/api/ownedby")
+        response = httpclient.get(remote_url)
         response.raise_for_status()
-
-        # Parse JSON response
         data = response.json()
 
         if save_to_file:
@@ -97,22 +134,21 @@ def get_channel_id_mapping(save_to_file: bool = False) -> Dict:
             # Save the processed JSON data to a file
             with open("ownedby.json", "w", encoding="utf-8") as f:
                 json.dump(result, f, indent=2, ensure_ascii=False)
+            return {}
 
-        else:
-            # Create a mapping from the retrieved data
-            mapping = {}
-            for key, value in data.get("data", {}).items():
-                mapping[value["name"]] = int(key)
-            return mapping
+        # Create a mapping from the retrieved data
+        mapping = {}
+        for key, value in data.get("data", {}).items():
+            mapping[value["name"]] = int(key)
+        return mapping
 
-    except httpclient.HttpConnectionError as e:
-        raise httpclient.HttpConnectionError(f"Connection error occurred: {e}")
-    except httpclient.HttpClientError as e:
-        raise httpclient.HttpClientError(f"HTTP request error: {e}")
-    except json.JSONDecodeError as e:
-        raise json.JSONDecodeError(f"JSON parsing error: {e}", doc=e.doc, pos=e.pos)
-    except (KeyError, ValueError) as e:
-        raise RuntimeError(f"Data processing error: {e}") from e
+    except (httpclient.HttpConnectionError, httpclient.HttpClientError,
+            json.JSONDecodeError, KeyError, ValueError, OSError) as e:
+        if save_to_file:
+            print(f"[ownedby] remote refresh failed ({e}); keeping local file")
+            return {}
+        print(f"[ownedby] remote unavailable ({e}); using local snapshots")
+        return _load_ownedby_local()
 
 
 def load_yaml_from_directory(directory_path: str, file_name: str = None) -> dict:

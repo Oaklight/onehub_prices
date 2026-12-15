@@ -33,31 +33,37 @@ jobs:
         run: |
           pip install -r requirements.txt  # 如果有依赖项的话
 
-      - name: Run get_ownedby.py
+      # NOTE: the OneAPI instance at oneapi.service.oaklight.cn is decommissioned.
+      # ownedby refresh is best-effort: on failure the committed ownedby.json /
+      # ownedby_manual.json snapshots are used by the price build instead.
+      - name: Run get_ownedby.py (best effort)
+        continue-on-error: true
         run: |
-          for i in {1..3}; do
+          for i in {1..2}; do
             python src/get_ownedby.py && break || sleep 5
           done
-          [ $i -eq 3 ] && exit 1 || exit 0
+          echo "ownedby refresh skipped (remote may be offline); using local snapshot"
 
-      - name: Run sync_ownedby.py
+      - name: Run sync_ownedby.py (best effort)
+        continue-on-error: true
         env:
           ONEHUB_URL: ${{ secrets.ONEHUB_URL }}
           ONEHUB_ADMIN_TOKEN: ${{ secrets.ONEHUB_ADMIN_TOKEN }}
         run: |
-          for i in {1..3}; do
+          for i in {1..2}; do
             python src/sync_ownedby.py --source_json ownedby.json --manual_json ownedby_manual.json && break || sleep 5
           done
-          [ $i -eq 3 ] && exit 1 || exit 0
+          echo "ownedby sync to OneAPI skipped (remote may be offline)"
 
-      - name: Run get siliconflow prices
+      - name: Run get siliconflow prices (best effort)
+        continue-on-error: true
         env:
           SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
         run: |
-          for i in {1..3}; do
+          for i in {1..2}; do
             python src/get_siliconflow_prices.py && break || sleep 5
           done
-          [ $i -eq 3 ] && exit 1 || exit 0
+          echo "siliconflow fetch skipped (key may be expired); previous JSON kept if present"
 
       - name: Run get openrouter prices
         run: |
@@ -73,15 +79,16 @@ jobs:
           done
           [ $i -eq 3 ] && exit 1 || exit 0
 
-      - name: Run sync_pricing.py
+      - name: Run sync_pricing.py (best effort)
+        continue-on-error: true
         env:
           ONEHUB_URL: ${{ secrets.ONEHUB_URL }}
           ONEHUB_ADMIN_TOKEN: ${{ secrets.ONEHUB_ADMIN_TOKEN }}
         run: |
-          for i in {1..3}; do
+          for i in {1..2}; do
             python src/sync_pricing.py && break || sleep 5
           done
-          [ $i -eq 3 ] && exit 1 || exit 0
+          echo "price sync to OneAPI skipped (remote may be offline); JSON artifacts still published"
 
       - name: Set up Git Configuration
         run: |
