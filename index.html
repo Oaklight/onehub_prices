@@ -1795,22 +1795,47 @@ python src/sync_pricing.py [--json_url=...]</code></pre>
             });
         }
 
+        // Data sources, tried in order. raw.githubusercontent.com is often
+        // unreachable from mainland China, which used to leave the table on
+        // the built-in sample data; jsDelivr and its mirror are reachable.
+        static PRICE_SOURCES = [
+            'https://cdn.jsdelivr.net/gh/Oaklight/onehub_prices@prices/oneapi_prices.json',
+            'https://cdn.jsdmirror.com/gh/Oaklight/onehub_prices@prices/oneapi_prices.json',
+            'https://raw.githubusercontent.com/Oaklight/onehub_prices/prices/oneapi_prices.json'
+        ];
+
+        static OWNEDBY_SOURCES = [
+            'https://cdn.jsdelivr.net/gh/Oaklight/onehub_prices@prices/ownedby.json',
+            'https://cdn.jsdmirror.com/gh/Oaklight/onehub_prices@prices/ownedby.json',
+            'https://raw.githubusercontent.com/Oaklight/onehub_prices/prices/ownedby.json'
+        ];
+
+        static async fetchFirstJson(urls) {
+            let lastError = null;
+            for (const url of urls) {
+                try {
+                    const response = await fetch(url, { cache: 'no-store' });
+                    if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+                    return await response.json();
+                } catch (error) {
+                    lastError = error;
+                    console.warn(`Data source failed, trying next: ${url}`, error);
+                }
+            }
+            throw lastError || new Error('all data sources failed');
+        }
+
         async loadData() {
             try {
-                const [pricesResponse, ownedByResponse] = await Promise.all([
-                    fetch('https://raw.githubusercontent.com/Oaklight/onehub_prices/prices/oneapi_prices.json'),
-                    fetch('https://raw.githubusercontent.com/Oaklight/onehub_prices/prices/ownedby.json')
-                ]);
-
-                if (!pricesResponse.ok) throw new Error(`${pricesResponse.status} ${pricesResponse.statusText}`);
-
-                const pricesData = await pricesResponse.json();
+                const pricesData = await PriceViewer.fetchFirstJson(PriceViewer.PRICE_SOURCES);
                 this.data = pricesData.data || [];
                 this.updatedAt = pricesData.updated_at || null;
 
-                if (ownedByResponse.ok) {
-                    const ownedByData = await ownedByResponse.json();
+                try {
+                    const ownedByData = await PriceViewer.fetchFirstJson(PriceViewer.OWNEDBY_SOURCES);
                     this.ownedByData = ownedByData.data || {};
+                } catch (ownedByError) {
+                    console.warn('ownedby load failed:', ownedByError);
                 }
             } catch (error) {
                 console.error('Data load failed:', error);
