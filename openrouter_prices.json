@@ -556,8 +556,8 @@
       "model": "deepseek/deepseek-v4-pro",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.444094,
-      "output": 0.75375,
+      "input": 0.392995,
+      "output": 0.7826,
       "currency": "usd"
     },
     {
@@ -604,8 +604,8 @@
       "model": "deepseek/deepseek-v4.1-flash-1214",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.009,
-      "output": 0.15,
+      "input": 0.075,
+      "output": 0.3,
       "currency": "usd"
     },
     {
@@ -1081,14 +1081,6 @@
       "currency": "usd"
     },
     {
-      "model": "inclusionai/ling-3.0-flash-vl",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 0.03,
-      "output": 0.09,
-      "currency": "usd"
-    },
-    {
       "model": "inclusionai/ling-3.1-flash",
       "type": "tokens",
       "channel_type": 20,
@@ -1348,8 +1340,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.075,
-      "output": 0.3,
+      "input": 0.0375,
+      "output": 0.15,
       "currency": "usd"
     },
     {
@@ -2700,8 +2692,8 @@
       "model": "qwen/qwen3.5-9b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0375,
-      "output": 0.0555,
+      "input": 0.0425,
+      "output": 0.0625,
       "currency": "usd"
     },
     {
@@ -3340,8 +3332,8 @@
       "model": "z-ai/glm-4.7",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.3,
-      "output": 1.1,
+      "input": 0.2,
+      "output": 0.875,
       "currency": "usd"
     },
     {
@@ -3404,8 +3396,8 @@
       "model": "z-ai/glm-5.3-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.021,
-      "output": 0.092,
+      "input": 0.037,
+      "output": 0.12,
       "currency": "usd"
     },
     {
@@ -3516,8 +3508,8 @@
       "model": "~deepseek/deepseek-flash-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.009,
-      "output": 0.15,
+      "input": 0.075,
+      "output": 0.3,
       "currency": "usd"
     },
     {
@@ -3660,8 +3652,8 @@
       "model": "~z-ai/glm-flash-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.021,
-      "output": 0.092,
+      "input": 0.037,
+      "output": 0.12,
       "currency": "usd"
     },
     {
@@ -3689,5 +3681,5 @@
       "currency": "usd"
     }
   ],
-  "updated_at": "2026-12-15T10:16:53Z"
+  "updated_at": "2026-12-15T18:13:47Z"
 }
