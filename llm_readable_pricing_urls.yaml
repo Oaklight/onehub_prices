@@ -1,6 +1,13 @@
 # LLM-Readable Pricing URLs
-# Discovered LLM-friendly (markdown/text) pricing pages for each provider.
-# Last updated: 2026-03-29
+# Discovered pricing pages per provider, with the form each one serves.
+# Last updated: 2026-12-15
+#
+# Fields:
+#   llms_txt    — documentation index for agents
+#   pricing_md  — a URL that returns markdown directly (best case)
+#   pricing_url — HTML/JS page; "rendered" means the price table appears only
+#                 after JS runs (Playwright/veilrender required)
+#   notes       — currency, quirks, domestic-vs-international split
 
 providers:
 
@@ -9,93 +16,128 @@ providers:
   OpenAI:
     llms_txt: https://developers.openai.com/api/docs/llms.txt
     pricing_md: https://developers.openai.com/api/docs/pricing.md
-    notes: Structured markdown with embedded JSX data rows; covers all models
+    notes: Structured markdown; USD per million tokens
 
   Anthropic:
     llms_txt: https://platform.claude.com/llms.txt
     pricing_md: https://platform.claude.com/docs/en/about-claude/pricing.md
-    notes: Clean markdown with pricing tables
+    notes: Clean markdown with pricing tables; USD per million tokens
 
   xAI:
     llms_txt: https://docs.x.ai/llms.txt
     pricing_md: https://docs.x.ai/developers/pricing.md
-    notes: Dedicated pricing page with model, imagine, voice, tools, and batch pricing; per-model details at /developers/models/<model>.md
+    notes: Markdown; text/image/video/voice/tools pricing; USD per million tokens
 
   Mistral:
     llms_txt:
       - https://docs.mistral.ai/llms.txt
       - https://mistral.ai/llms.txt
     pricing_md: null
-    notes: llms.txt exists but linked pricing page returns 404
+    notes: No markdown pricing; marketing page is a JS-rendered SPA
 
   Google:
     llms_txt: null
     pricing_md: null
-    notes: No LLM-friendly page found; pricing at https://ai.google.dev/gemini-api/docs/pricing (HTML only)
+    pricing_url: https://ai.google.dev/gemini-api/docs/pricing
+    notes: HTML with liquid `{% table %}` blocks; USD per million tokens
 
   DeepSeek:
     llms_txt: null
     pricing_md: null
-    notes: No llms.txt; HTML pricing page at https://api-docs.deepseek.com/quick_start/pricing fetchable via MCP
+    pricing_url: https://api-docs.deepseek.com/quick_start/pricing
+    notes: Docusaurus HTML tables; USD; peak/off-peak rows. RMB page at /zh-cn/
 
-  NVIDIA:
+  SiliconFlow (硅基流动):
     llms_txt: null
     pricing_md: null
-    notes: No LLM-friendly page found
+    pricing_url: https://www.siliconflow.com/pricing
+    notes: >
+      International site (siliconflow.com) renders USD per-million prices in
+      the DOM (no key). Domestic site needs an API key:
+      https://busy-bear.siliconflow.cn/api/v1/playground/comprehensive/all
 
   # ===== Domestic (China) =====
 
-  Qwen:
+  Qwen (阿里云百炼):
     llms_txt: https://help.aliyun.com/zh/model-studio/llms.txt
     pricing_md: https://help.aliyun.com/zh/model-studio/model-pricing.md
-    notes: Pricing page contains HTML tables within markdown; parseable but needs HTML table handling
+    pricing_url: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    notes: >
+      Domestic markdown has HTML tables (CNY per million). International
+      Model Studio page is JS-rendered and lists USD per million
+      (International and Global deployment scopes).
 
   MiniMax:
     llms_txt: https://platform.minimaxi.com/docs/llms.txt
     pricing_md: https://platform.minimaxi.com/docs/guides/pricing-paygo.md
-    notes: Clean markdown tables with text/speech/video/music/image pricing; CNY per million tokens
+    notes: >
+      Domestic markdown, CNY per million. International site has its own
+      markdown with USD: https://platform.minimax.io/docs/guides/pricing-paygo.md
 
-  Xiaomi MiMo:
+  Xiaomi MiMo (小米):
     llms_txt: https://platform.xiaomimimo.com/llms.txt
-    pricing_md: https://platform.xiaomimimo.com/docs/pricing.md
-    notes: Clean markdown with pricing tables
+    pricing_md: https://mimo.mi.com/static/docs/price/pay-as-you-go.md
+    notes: >
+      Single markdown carries BOTH markets: "Domestic Pricing" in CNY and
+      "Overseas Pricing" in USD per million tokens (plus ASR/TTS/web search).
+      The old platform.xiaomimimo.com/docs/pricing.md returns 404.
 
   Zhipu (智谱):
     llms_txt:
       - https://docs.bigmodel.cn/llms.txt
       - https://docs.z.ai/llms.txt
     pricing_md: https://docs.z.ai/guides/overview/pricing.md
+    pricing_url: https://bigmodel.cn/pricing
     notes: >
-      International site (z.ai) has clean markdown pricing tables in USD.
-      Domestic site (bigmodel.cn) pricing is HTML only at https://open.bigmodel.cn/pricing.
-      Knowledge-base pricing at https://docs.bigmodel.cn/cn/guide/tools/knowledge/price.md
+      International (z.ai) markdown in USD. Domestic (bigmodel.cn) is a
+      JS-rendered page with CNY per million (GLM-5.4 8/28, 5.3-Flash 0.8/2.8,
+      etc.). The two markets pick independent prices, so implied FX varies by row.
 
   Tencent Hunyuan (腾讯混元):
     llms_txt: null
     pricing_md: null
-    notes: Generic cloud docs llms.txt exists but not model-pricing specific
+    pricing_url: https://cloud.tencent.com/document/product/1823/130055
+    notes: >
+      Models moved to TokenHub (product/1823); the legacy product/1729/97731
+      page only lists older Hunyuan models. TokenHub page is JS-rendered,
+      CNY per million (Hy4 6/18, Hy4-flash 0.5/2, Hy3 1/4, Hy-MT3 0.5/2).
 
-  Volcengine (Doubao-Seed):
+  Volcengine / BytePlus (Doubao-Seed, 豆包):
+    llms_txt: null
+    pricing_md: https://docs.byteplus.com/docs/en/modelark/model-pricing.md
+    pricing_url: https://docs.volcengine.com/docs/ark/model-pricing
+    notes: >
+      Domestic Ark pricing is JS-rendered, CNY per million
+      (Seed-2.1-pro 6/30, 2.1-turbo 3/15, 2.0-pro 3.2/16 ...). International
+      brand is BytePlus ModelArk; its markdown lists the same models in USD
+      (seed-2-1-turbo $0.50/$2.50, seed-2-0-pro $0.50/$3.00 ...).
+
+  Baidu (百度千帆):
     llms_txt: null
     pricing_md: null
-    notes: No LLM-friendly page found; SPA fallback on llms.txt
+    pricing_url: https://intl.cloud.baidu.com/en/doc/qianfan/s/Jm8r1826a-intl-en
+    notes: >
+      International Qianfan page is JS-rendered but the price table is a
+      normal <table> in USD per million (ERNIE-5.5-Flash 0.28/1.13,
+      ERNIE 5.1 tiered, plus resold DeepSeek/GLM/Kimi/MiMo). Domestic page
+      is HTML at https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya (CNY).
 
-  Baidu (百度):
-    llms_txt: null
-    pricing_md: null
-    notes: No LLM-friendly page found
-
-  Moonshot (月之暗面):
+  Moonshot / Kimi (月之暗面):
     llms_txt: https://platform.kimi.com/docs/llms.txt
     pricing_md: null
+    pricing_url: https://platform.kimi.com/docs/pricing/chat
     notes: >
-      Domain migrated from platform.moonshot.cn to platform.kimi.com.
-      llms.txt available. Pricing page at https://platform.kimi.com/docs/pricing/chat (HTML, fetchable).
+      Both sites render price tables with JS (curl returns an empty table):
+      domestic https://platform.kimi.com/docs/pricing/chat (CNY per MTok,
+      kimi-k3.1-pro 13/68) and international
+      https://platform.kimi.ai/docs/pricing/chat (USD, $2/$10). Batch API is
+      60% of list; K2 series retires end of 2026.
 
-  StepFun:
+  StepFun (阶跃星辰):
     llms_txt: https://platform.stepfun.com/docs/llms.txt
     pricing_md: null
-    notes: llms.txt discovered on docs site; pricing page at https://platform.stepfun.com/docs/zh/guides/pricing/details (HTML, fetchable via browser)
+    pricing_url: https://platform.stepfun.com/docs/zh/guides/pricing/details
+    notes: HTML pricing tables present in static HTML; CNY per million
 
   01.AI (Yi):
     llms_txt: null
@@ -115,14 +157,17 @@ providers:
   LongCat:
     llms_txt: null
     pricing_md: null
-    notes: 404
+    pricing_url: https://longcat.chat/platform/docs/zh/Pricing/LongCat-2.0.html
+    notes: VitePress static page; single model, CNY per million
 
   Kwaipilot:
     llms_txt: null
     pricing_md: null
-    notes: 404
+    pricing_url: https://streamlake.com/document/WANQING/...
+    notes: StreamLake docs HTML tables; CNY per million
 
-  InclusionAI:
+  InclusionAI (含光):
     llms_txt: null
     pricing_md: null
-    notes: 404
+    pricing_url: https://alipaytbox.yuque.com/sxs0ba/ling/pricing
+    notes: Yuque page, may require login for the full table; OpenRouter has Ling models as fallback
