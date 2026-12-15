@@ -11623,609 +11623,696 @@
       "type": "tokens",
       "channel_type": 45,
       "input": 0.0,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "BAAI/bge-large-zh-v1.5",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.0,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "BAAI/bge-m3",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.0,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "BAAI/bge-reranker-v2-m3",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.0,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "ByteDance-Seed/Seed-OSS-36B-Instruct",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.10714,
-      "output": 0.28571
+      "output": 0.28571,
+      "currency": "rmb"
     },
     {
       "model": "FunAudioLLM/CosyVoice2-0.5B",
       "type": "tokens",
       "channel_type": 45,
       "input": 3.57143,
-      "output": 3.57143
+      "output": 3.57143,
+      "currency": "rmb"
     },
     {
       "model": "FunAudioLLM/SenseVoiceSmall",
       "type": "times",
       "channel_type": 45,
       "input": 0.0,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "Kwai-Kolors/Kolors",
       "type": "times",
       "channel_type": 45,
       "input": 0.0,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "MiniMaxAI/MiniMax-M2.5",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.15,
-      "output": 0.6
+      "output": 0.6,
+      "currency": "rmb"
     },
     {
       "model": "PaddlePaddle/PaddleOCR-VL-1.5",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.0,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "Pro/BAAI/bge-m3",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.005,
-      "output": 0.005
+      "output": 0.005,
+      "currency": "rmb"
     },
     {
       "model": "Pro/BAAI/bge-reranker-v2-m3",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.005,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "Pro/MiniMaxAI/MiniMax-M2.5",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.15,
-      "output": 0.6
+      "output": 0.6,
+      "currency": "rmb"
     },
     {
       "model": "Pro/Qwen/Qwen2.5-7B-Instruct",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.025,
-      "output": 0.025
+      "output": 0.025,
+      "currency": "rmb"
     },
     {
       "model": "Pro/deepseek-ai/DeepSeek-R1",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.28571,
-      "output": 1.14286
+      "output": 1.14286,
+      "currency": "rmb"
     },
     {
       "model": "Pro/deepseek-ai/DeepSeek-V3",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.14286,
-      "output": 0.57143
+      "output": 0.57143,
+      "currency": "rmb"
     },
     {
       "model": "Pro/deepseek-ai/DeepSeek-V3.1-Terminus",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.28571,
-      "output": 0.85714
+      "output": 0.85714,
+      "currency": "rmb"
     },
     {
       "model": "Pro/deepseek-ai/DeepSeek-V3.2",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.14286,
-      "output": 0.21429
+      "output": 0.21429,
+      "currency": "rmb"
     },
     {
       "model": "Pro/moonshotai/Kimi-K2.6",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.46429,
-      "output": 1.92857
+      "output": 1.92857,
+      "currency": "rmb"
     },
     {
       "model": "Pro/zai-org/GLM-5.1",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.42857,
-      "output": 2.0
+      "output": 2.0,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen-Image",
       "type": "times",
       "channel_type": 45,
       "input": 0.3,
-      "output": 0.3
+      "output": 0.3,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen-Image-Edit",
       "type": "times",
       "channel_type": 45,
       "input": 0.3,
-      "output": 0.3
+      "output": 0.3,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen-Image-Edit-2509",
       "type": "times",
       "channel_type": 45,
       "input": 0.3,
-      "output": 0.3
+      "output": 0.3,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen2.5-14B-Instruct",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.05,
-      "output": 0.05
+      "output": 0.05,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen2.5-32B-Instruct",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.09,
-      "output": 0.09
+      "output": 0.09,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen2.5-72B-Instruct",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.295,
-      "output": 0.295
+      "output": 0.295,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen2.5-72B-Instruct-128K",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.295,
-      "output": 0.295
+      "output": 0.295,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen2.5-7B-Instruct",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.0,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-14B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.03571,
-      "output": 0.14286
+      "output": 0.14286,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.05,
-      "output": 0.2
+      "output": 0.2,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-32B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.07143,
-      "output": 0.28571
+      "output": 0.28571,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-8B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.0,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.05,
-      "output": 0.2
+      "output": 0.2,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-Embedding-0.6B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.005,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-Embedding-4B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.01,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-Embedding-8B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.02,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-Omni-30B-A3B-Captioner",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.05,
-      "output": 0.2
+      "output": 0.2,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.05,
-      "output": 0.2
+      "output": 0.2,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-Omni-30B-A3B-Thinking",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.05,
-      "output": 0.2
+      "output": 0.2,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-Reranker-0.6B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.005,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-Reranker-4B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.01,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-Reranker-8B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.02,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-VL-30B-A3B-Instruct",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.05,
-      "output": 0.2
+      "output": 0.2,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-VL-30B-A3B-Thinking",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.05,
-      "output": 0.2
+      "output": 0.2,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-VL-32B-Instruct",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.07143,
-      "output": 0.28571
+      "output": 0.28571,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-VL-32B-Thinking",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.07143,
-      "output": 0.71429
+      "output": 0.71429,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-VL-8B-Instruct",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.03571,
-      "output": 0.14286
+      "output": 0.14286,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-VL-8B-Thinking",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.03571,
-      "output": 0.35714
+      "output": 0.35714,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-VL-Embedding-8B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.05,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3-VL-Reranker-8B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.05,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3.5-122B-A10B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.14286,
-      "output": 1.14286
+      "output": 1.14286,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3.5-27B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.12857,
-      "output": 1.02857
+      "output": 1.02857,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3.5-35B-A3B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.11429,
-      "output": 0.91429
+      "output": 0.91429,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3.5-397B-A17B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.14286,
-      "output": 0.08571
+      "output": 0.08571,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3.5-4B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.0,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3.5-9B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.10714,
-      "output": 0.85714
+      "output": 0.85714,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3.6-27B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.12857,
-      "output": 1.02857
+      "output": 1.02857,
+      "currency": "rmb"
     },
     {
       "model": "Qwen/Qwen3.6-35B-A3B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.11429,
-      "output": 0.91429
+      "output": 0.91429,
+      "currency": "rmb"
     },
     {
       "model": "THUDM/GLM-4-32B-0414",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.135,
-      "output": 0.135
+      "output": 0.135,
+      "currency": "rmb"
     },
     {
       "model": "THUDM/GLM-4-9B-0414",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.0,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "THUDM/GLM-Z1-9B-0414",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.0,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "TeleAI/TeleSpeechASR",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.0,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "Tongyi-MAI/Z-Image",
       "type": "times",
       "channel_type": 45,
       "input": 0.3,
-      "output": 0.3
+      "output": 0.3,
+      "currency": "rmb"
     },
     {
       "model": "Tongyi-MAI/Z-Image-Turbo",
       "type": "times",
       "channel_type": 45,
       "input": 0.1,
-      "output": 0.1
+      "output": 0.1,
+      "currency": "rmb"
     },
     {
       "model": "Wan-AI/Wan2.2-I2V-A14B",
       "type": "times",
       "channel_type": 45,
       "input": 2.0,
-      "output": 2.0
+      "output": 2.0,
+      "currency": "rmb"
     },
     {
       "model": "Wan-AI/Wan2.2-T2V-A14B",
       "type": "times",
       "channel_type": 45,
       "input": 2.0,
-      "output": 2.0
+      "output": 2.0,
+      "currency": "rmb"
     },
     {
       "model": "baidu/ERNIE-Image-Turbo",
       "type": "times",
       "channel_type": 45,
       "input": 0.11,
-      "output": 0.11
+      "output": 0.11,
+      "currency": "rmb"
     },
     {
       "model": "deepseek-ai/DeepSeek-OCR",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.0,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "deepseek-ai/DeepSeek-R1",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.28571,
-      "output": 1.14286
+      "output": 1.14286,
+      "currency": "rmb"
     },
     {
       "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.0,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "deepseek-ai/DeepSeek-V3",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.14286,
-      "output": 0.57143
+      "output": 0.57143,
+      "currency": "rmb"
     },
     {
       "model": "deepseek-ai/DeepSeek-V3.1-Terminus",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.28571,
-      "output": 0.85714
+      "output": 0.85714,
+      "currency": "rmb"
     },
     {
       "model": "deepseek-ai/DeepSeek-V3.2",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.14286,
-      "output": 0.21429
+      "output": 0.21429,
+      "currency": "rmb"
     },
     {
       "model": "deepseek-ai/DeepSeek-V4-Flash",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.07143,
-      "output": 0.14286
+      "output": 0.14286,
+      "currency": "rmb"
     },
     {
       "model": "deepseek-ai/DeepSeek-V4-Pro",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.85714,
-      "output": 1.71429
+      "output": 1.71429,
+      "currency": "rmb"
     },
     {
       "model": "fnlp/MOSS-TTSD-v0.5",
       "type": "tokens",
       "channel_type": 45,
       "input": 3.57143,
-      "output": 3.57143
+      "output": 3.57143,
+      "currency": "rmb"
     },
     {
       "model": "inclusionAI/Ling-flash-2.0",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.07143,
-      "output": 0.28571
+      "output": 0.28571,
+      "currency": "rmb"
     },
     {
       "model": "inclusionAI/Ling-mini-2.0",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.03571,
-      "output": 0.14286
+      "output": 0.14286,
+      "currency": "rmb"
     },
     {
       "model": "meituan-longcat/LongCat-2.0",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.35714,
-      "output": 1.42857
+      "output": 1.42857,
+      "currency": "rmb"
     },
     {
       "model": "moonshotai/Kimi-K2.7-Code",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.46429,
-      "output": 1.92857
+      "output": 1.92857,
+      "currency": "rmb"
     },
     {
       "model": "nex-agi/Nex-N2-Pro",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.125,
-      "output": 0.5
+      "output": 0.5,
+      "currency": "rmb"
     },
     {
       "model": "stepfun-ai/Step-3.5-Flash",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.05,
-      "output": 0.15
+      "output": 0.15,
+      "currency": "rmb"
     },
     {
       "model": "tencent/Hunyuan-A13B-Instruct",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.07143,
-      "output": 0.28571
+      "output": 0.28571,
+      "currency": "rmb"
     },
     {
       "model": "tencent/Hunyuan-MT-7B",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.0,
-      "output": 0.0
+      "output": 0.0,
+      "currency": "rmb"
     },
     {
       "model": "zai-org/GLM-4.5-Air",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.07143,
-      "output": 0.42857
+      "output": 0.42857,
+      "currency": "rmb"
     },
     {
       "model": "zai-org/GLM-4.5V",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.07143,
-      "output": 0.42857
+      "output": 0.42857,
+      "currency": "rmb"
     },
     {
       "model": "zai-org/GLM-5.2",
       "type": "tokens",
       "channel_type": 45,
       "input": 0.42857,
-      "output": 2.0
+      "output": 2.0,
+      "currency": "rmb"
     },
     {
       "model": "jina-*",
