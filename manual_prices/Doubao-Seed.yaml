@@ -13,11 +13,24 @@ models:
       extra_ratios:
         - cached_tokens: 1.2 rmb / M
 
+    doubao-seed-2.1-lite*:
+      aliases:
+        - doubao-seed-2-1-lite*
+      # 支持音频输入，flat pricing（无阶梯）
+      # 音频缓存命中 2.40元/M（无独立字段）
+      input: 0.8 rmb / M
+      output: 2.7 rmb / M
+      extra_ratios:
+        - cached_tokens: 0.16 rmb / M
+        - input_audio_tokens: 12 rmb / M
+
     doubao-seed-2.1-turbo*:
       aliases:
         - doubao-seed-2-1-turbo*
         - doubao-seed-2-1-trubo* # 官网拼写 typo
       # 面向规模化生产场景，效果比肩 2.1-pro，成本减半
+      # 计价输入长度区间 [0,256]
+      # 国际站(BytePlus): $0.50 in / $0.10 cache / $2.50 out per M (context [0,256], seed-2-1-turbo-260628)
       input: 3 rmb / M
       output: 15 rmb / M
       extra_ratios:
@@ -38,6 +51,7 @@ models:
       # 阶梯计价：0-32K: 3.2元/M输入，16元/M输出，缓存0.64元/M
       # 32K-128K: 4.8元/M输入，24元/M输出，缓存0.96元/M
       # 128K-256K: 9.6元/M输入，48元/M输出，缓存1.92元/M
+      # 国际站(BytePlus): [0,128] $0.50 in / $0.10 cache / $3.00 out per M; (128,256] $1.00 in / $0.20 cache / $6.00 out per M
       input: 4.8 rmb / M # 取32k～128k价格，最为常见
       output: 24 rmb / M
       extra_ratios:
@@ -50,6 +64,8 @@ models:
       # 32K-128K: 0.9元/M输入，5.4元/M输出，缓存0.18元/M
       # 128K-256K: 1.8元/M输入，10.8元/M输出，缓存0.36元/M
       # 音频输入：0-32K: 9.0元/M，32K-128K: 13.5元/M，128K-256K: 27.0元/M
+      # 音频缓存命中：0-32K: 1.8元/M，32K-128K: 2.7元/M，128K-256K: 5.4元/M
+      # 国际站(BytePlus): [0,128] $0.25 in / $0.05 cache / $2.00 out per M; (128,256] $0.50 in / $0.10 cache / $4.00 out per M
       input: 0.9 rmb / M # 取32k～128k价格，最为常见
       output: 5.4 rmb / M
       extra_ratios:
@@ -63,6 +79,8 @@ models:
       # 32K-128K: 0.4元/M输入，4元/M输出，缓存0.08元/M
       # 128K-256K: 0.8元/M输入，8元/M输出，缓存0.16元/M
       # 音频输入：0-32K: 3.0元/M，32K-128K: 6.0元/M，128K-256K: 12.0元/M
+      # 音频缓存命中：0-32K: 0.6元/M，32K-128K: 1.2元/M，128K-256K: 2.4元/M
+      # 国际站(BytePlus): [0,128] $0.10 in / $0.02 cache / $0.40 out per M; (128,256] $0.20 in / $0.04 cache / $0.80 out per M
       input: 0.4 rmb / M # 取32k～128k价格，最为常见
       output: 4 rmb / M
       extra_ratios:

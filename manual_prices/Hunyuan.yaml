@@ -31,18 +31,24 @@ models:
 
     # ============ TokenHub 翻译模型 ============
 
-    # Hy-MT2-Pro (混元翻译旗舰模型)
+    # Hy-MT3-Pro (混元翻译旗舰模型；官方 ID 同时列 hy-mt2-pro)
     hy-mt2-pro:
+      aliases:
+        - hy-mt3-pro
       input: 0.5 rmb / M
       output: 2 rmb / M
 
-    # Hy-MT2-Plus (混元翻译模型)
+    # Hy-MT3-Plus (混元翻译模型；官方 ID 同时列 hy-mt2-plus)
     hy-mt2-plus:
+      aliases:
+        - hy-mt3-plus
       input: 0.5 rmb / M
       output: 2 rmb / M
 
-    # Hy-MT2-Lite (混元翻译轻量级模型)
+    # Hy-MT3-Lite (混元翻译轻量级模型；官方 ID 同时列 hy-mt2-lite)
     hy-mt2-lite:
+      aliases:
+        - hy-mt3-lite
       input: 0.3 rmb / M
       output: 1.2 rmb / M
 
@@ -164,19 +170,20 @@ models:
       input: 0.7 rmb / M
       output: 0.7 rmb / M
 
-    # via OpenRouter USD — OR namespace tencent (official RMB unavailable 2026-12-14)
+    # TokenHub 原生人民币价格 (2026-12-14)
     hy4:
-      # via OpenRouter USD — distinct from hy4-preview (6/18 rmb)
-      input: 0.417 usd / M
-      output: 1.2505 usd / M
+      # 限时五折至 2026-12-31（按 3/9 结算）；原价 6/18
+      # OpenRouter USD: $0.417 in / $1.2505 out / $0.021 cache per M
+      input: 6 rmb / M
+      output: 18 rmb / M
       extra_ratios:
-        - cached_tokens: 0.021 usd / M
+        - cached_tokens: 0.3 rmb / M
     hy4-flash:
-      # via OpenRouter USD
-      input: 0.07 usd / M
-      output: 0.281 usd / M
+      # TokenHub 原生人民币价格；OpenRouter USD: $0.07 in / $0.281 out / $0.003 cache per M
+      input: 0.5 rmb / M
+      output: 2 rmb / M
       extra_ratios:
-        - cached_tokens: 0.003 usd / M
+        - cached_tokens: 0.02 rmb / M
     hy-mt2-1.8b:
       # via OpenRouter USD
       input: 0.044 usd / M

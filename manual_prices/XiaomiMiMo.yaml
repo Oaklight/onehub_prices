@@ -61,13 +61,15 @@ models:
       extra_ratios:
         - cached_tokens: 0.07 rmb / M
 
-    # via OpenRouter USD — OR namespace xiaomi (official RMB unavailable 2026-12-14)
+    # ===================== MiMo-V2.6 系列 =====================
+
     mimo-v2.6-flash:
-      # via OpenRouter USD
-      input: 0.14 usd / M
-      output: 0.28 usd / M
+      # 海外 USD：$0.14 / $0.28 / $0.0028
+      # Batch API 5折：1.00元/M输入，2.00元/M输出
+      input: 1.00 rmb / M
+      output: 2.00 rmb / M
       extra_ratios:
-        - cached_tokens: 0.0028 usd / M
+        - cached_tokens: 0.02 rmb / M
     mimo-v2.6-flash-mopd:
       # via OpenRouter USD
       input: 0.5 usd / M
@@ -75,17 +77,18 @@ models:
       extra_ratios:
         - cached_tokens: 0.05 usd / M
     mimo-v2.6-pro:
-      # via OpenRouter USD
-      input: 0.435 usd / M
-      output: 0.87 usd / M
+      # 海外 USD：$0.435 / $0.87 / $0.0036
+      # Batch API 5折：1.50元/M输入，3.00元/M输出
+      input: 3.00 rmb / M
+      output: 6.00 rmb / M
       extra_ratios:
-        - cached_tokens: 0.0036 usd / M
+        - cached_tokens: 0.025 rmb / M
     mimo-v2.6-pro-ultraspeed:
-      # via OpenRouter USD
-      input: 4.35 usd / M
-      output: 8.7 usd / M
+      # 海外 USD：$4.35 / $8.70 / $0.036；不支持 Batch
+      input: 30.00 rmb / M
+      output: 60.00 rmb / M
       extra_ratios:
-        - cached_tokens: 0.036 usd / M
+        - cached_tokens: 0.25 rmb / M
 
     # =========================== 已下线 ===========================
 
