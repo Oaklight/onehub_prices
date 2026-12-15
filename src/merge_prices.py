@@ -8,6 +8,17 @@ from utils import integrate_prices, yaml_to_json
 UPSTREAM_URL = "https://raw.githubusercontent.com/MartialBE/one-api/prices/prices.json"
 
 
+def backfill_currency(prices: dict, currency: str) -> None:
+    """Stamp *currency* on entries of a legacy source file that lacks it.
+
+    Each source quotes in one currency (SiliconFlow in RMB, OpenRouter in
+    USD); older files predate the ``currency`` field, and a failed refresh
+    (e.g. an expired SiliconFlow key) keeps them around.
+    """
+    for item in prices.get("data", []):
+        item.setdefault("currency", currency)
+
+
 def filter_onehub_only_prices(prices: dict) -> dict:
     """
     Filter prices to only include suppliers with id <= 1000.
@@ -55,6 +66,7 @@ if __name__ == "__main__":
     except FileNotFoundError:
         print("未找到 siliconflow_prices.json 文件，将跳过 siliconflow 价格。")
         siliconflow_prices = {"data": []}
+    backfill_currency(siliconflow_prices, "rmb")
 
     try:
         with open("openrouter_prices.json", "r", encoding="utf-8") as file:
@@ -62,6 +74,7 @@ if __name__ == "__main__":
     except FileNotFoundError:
         print("未找到 openrouter_prices.json 文件，将跳过 openrouter 价格。")
         openrouter_prices = {"data": []}
+    backfill_currency(openrouter_prices, "usd")
 
     # 集成手动价格、siliconflow_prices 和 openrouter_prices
     integrated_prices = integrate_prices(integrated_manual_prices, siliconflow_prices)
