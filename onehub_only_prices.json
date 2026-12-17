@@ -6088,8 +6088,8 @@
       "model": "deepseek/deepseek-v3.2",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.14,
-      "output": 0.21,
+      "input": 0.13,
+      "output": 0.19,
       "currency": "usd"
     },
     {
@@ -6144,8 +6144,8 @@
       "model": "deepseek/deepseek-v4-pro-0813",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.66,
-      "output": 1.98,
+      "input": 0.33,
+      "output": 0.99,
       "currency": "usd"
     },
     {
@@ -6576,8 +6576,8 @@
       "model": "google/gemma-4-26b-a4b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.03825,
-      "output": 0.11475,
+      "input": 0.045,
+      "output": 0.135,
       "currency": "usd"
     },
     {
@@ -7144,7 +7144,7 @@
       "model": "moonshotai/kimi-k3.1-pro",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.105,
+      "input": 0.1035,
       "output": 4.05,
       "currency": "usd"
     },
@@ -8429,14 +8429,6 @@
       "currency": "usd"
     },
     {
-      "model": "qwen/qwen3.8-flash-next",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 0.075,
-      "output": 0.25,
-      "currency": "usd"
-    },
-    {
       "model": "qwen/qwen3.8-max-0902",
       "type": "tokens",
       "channel_type": 20,
@@ -8472,8 +8464,8 @@
       "model": "qwen/qwen4-35b-a3b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.012,
-      "output": 0.072,
+      "input": 0.01,
+      "output": 0.075,
       "currency": "usd"
     },
     {
@@ -8512,8 +8504,8 @@
       "model": "reflection/beam-1.0-501b-a23b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.13,
-      "output": 0.5,
+      "input": 0.0625,
+      "output": 0.2,
       "currency": "usd"
     },
     {
@@ -9136,8 +9128,8 @@
       "model": "~deepseek/deepseek-pro-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.66,
-      "output": 1.98,
+      "input": 0.33,
+      "output": 0.99,
       "currency": "usd"
     },
     {
@@ -9200,7 +9192,7 @@
       "model": "~moonshotai/kimi-pro-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.105,
+      "input": 0.1035,
       "output": 4.05,
       "currency": "usd"
     },
