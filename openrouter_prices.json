@@ -556,16 +556,16 @@
       "model": "deepseek/deepseek-v4-pro",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.366751,
-      "output": 0.762,
+      "input": 0.444094,
+      "output": 0.7541,
       "currency": "usd"
     },
     {
       "model": "deepseek/deepseek-v4-pro-0813",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.33,
-      "output": 0.99,
+      "input": 0.66,
+      "output": 1.98,
       "currency": "usd"
     },
     {
@@ -604,8 +604,8 @@
       "model": "deepseek/deepseek-v4.1-flash-1214",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0175,
-      "output": 0.11,
+      "input": 0.017,
+      "output": 0.23,
       "currency": "usd"
     },
     {
@@ -1356,8 +1356,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0375,
-      "output": 0.15,
+      "input": 0.075,
+      "output": 0.3,
       "currency": "usd"
     },
     {
@@ -1660,8 +1660,8 @@
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.25,
-      "output": 1.1,
+      "input": 0.15,
+      "output": 0.6,
       "currency": "usd"
     },
     {
@@ -2700,8 +2700,8 @@
       "model": "qwen/qwen3.5-397b-a17b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.3,
-      "output": 1.8,
+      "input": 0.225,
+      "output": 1.5,
       "currency": "usd"
     },
     {
@@ -2932,7 +2932,7 @@
       "model": "reflection/beam-1.0-501b-a23b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.15,
+      "input": 0.13,
       "output": 0.5,
       "currency": "usd"
     },
@@ -3396,8 +3396,8 @@
       "model": "z-ai/glm-5.1",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.4697,
-      "output": 1.4762,
+      "input": 0.7,
+      "output": 2.2,
       "currency": "usd"
     },
     {
@@ -3540,8 +3540,8 @@
       "model": "~deepseek/deepseek-flash-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0175,
-      "output": 0.11,
+      "input": 0.017,
+      "output": 0.23,
       "currency": "usd"
     },
     {
@@ -3556,8 +3556,8 @@
       "model": "~deepseek/deepseek-pro-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.33,
-      "output": 0.99,
+      "input": 0.66,
+      "output": 1.98,
       "currency": "usd"
     },
     {
@@ -3713,5 +3713,5 @@
       "currency": "usd"
     }
   ],
-  "updated_at": "2026-12-16T20:37:27Z"
+  "updated_at": "2026-12-17T03:58:13Z"
 }
