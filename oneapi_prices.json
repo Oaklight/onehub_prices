@@ -6184,7 +6184,7 @@
       "model": "deepseek/deepseek-v4.1-flash-1214",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.075,
+      "input": 0.017,
       "output": 0.3,
       "currency": "usd"
     },
@@ -6200,8 +6200,8 @@
       "model": "deepseek/deepseek-v4.1-flash-1214:tee",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.3,
-      "output": 0.725,
+      "input": 0.275,
+      "output": 0.7,
       "currency": "usd"
     },
     {
@@ -6517,6 +6517,14 @@
       "currency": "usd"
     },
     {
+      "model": "google/gemini-helium:batch",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.375,
+      "output": 1.875,
+      "currency": "usd"
+    },
+    {
       "model": "google/gemini-nano-banana-2.1",
       "type": "tokens",
       "channel_type": 20,
@@ -6608,8 +6616,8 @@
       "model": "google/gemma-4-26b-a4b-it:tee",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.02,
-      "output": 0.073,
+      "input": 0.016,
+      "output": 0.0585,
       "currency": "usd"
     },
     {
@@ -7210,6 +7218,14 @@
       "channel_type": 20,
       "input": 0.15,
       "output": 0.6,
+      "currency": "usd"
+    },
+    {
+      "model": "nex-agi/nex-ic",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.3,
+      "output": 1.2,
       "currency": "usd"
     },
     {
@@ -8344,8 +8360,8 @@
       "model": "qwen/qwen3.6-35b-a3b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.06,
-      "output": 0.45,
+      "input": 0.0585,
+      "output": 0.439,
       "currency": "usd"
     },
     {
@@ -9120,7 +9136,7 @@
       "model": "~deepseek/deepseek-flash-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.075,
+      "input": 0.017,
       "output": 0.3,
       "currency": "usd"
     },
@@ -9128,8 +9144,8 @@
       "model": "~deepseek/deepseek-flash-latest:tee",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.3,
-      "output": 0.725,
+      "input": 0.275,
+      "output": 0.7,
       "currency": "usd"
     },
     {
@@ -9166,14 +9182,6 @@
     },
     {
       "model": "~google/gemini-helium-latest",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 0.75,
-      "output": 3.75,
-      "currency": "usd"
-    },
-    {
-      "model": "~google/gemini-hydrogen-latest",
       "type": "tokens",
       "channel_type": 20,
       "input": 0.75,
@@ -15691,5 +15699,5 @@
       "output": 0.0
     }
   ],
-  "updated_at": "2026-12-18T17:08:20Z"
+  "updated_at": "2026-12-18T21:27:08Z"
 }
