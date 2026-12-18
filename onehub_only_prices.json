@@ -6048,8 +6048,8 @@
       "model": "deepseek/deepseek-chat",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.16,
-      "output": 0.445,
+      "input": 0.1287,
+      "output": 0.51435,
       "currency": "usd"
     },
     {
@@ -6136,7 +6136,7 @@
       "model": "deepseek/deepseek-v4-pro",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.444094,
+      "input": 0.440614,
       "output": 0.7541,
       "currency": "usd"
     },
@@ -6184,8 +6184,8 @@
       "model": "deepseek/deepseek-v4.1-flash-1214",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.017,
-      "output": 0.25,
+      "input": 0.075,
+      "output": 0.3,
       "currency": "usd"
     },
     {
@@ -6502,6 +6502,14 @@
     },
     {
       "model": "google/gemini-4-neon:batch",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.75,
+      "output": 3.75,
+      "currency": "usd"
+    },
+    {
+      "model": "google/gemini-helium",
       "type": "tokens",
       "channel_type": 20,
       "input": 0.75,
@@ -6840,8 +6848,8 @@
       "model": "meta/muse-glimmer-30b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.065,
-      "output": 0.45,
+      "input": 0.15,
+      "output": 0.6,
       "currency": "usd"
     },
     {
@@ -6928,8 +6936,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.075,
-      "output": 0.3,
+      "input": 0.0375,
+      "output": 0.15,
       "currency": "usd"
     },
     {
@@ -7256,8 +7264,8 @@
       "model": "nvidia/nemotron-3.5-lightning",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.015,
-      "output": 0.075,
+      "input": 0.01,
+      "output": 0.048,
       "currency": "usd"
     },
     {
@@ -8288,8 +8296,8 @@
       "model": "qwen/qwen3.5-9b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.033,
-      "output": 0.0485,
+      "input": 0.0425,
+      "output": 0.0625,
       "currency": "usd"
     },
     {
@@ -9112,8 +9120,8 @@
       "model": "~deepseek/deepseek-flash-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.017,
-      "output": 0.25,
+      "input": 0.075,
+      "output": 0.3,
       "currency": "usd"
     },
     {
@@ -9150,6 +9158,14 @@
     },
     {
       "model": "~google/gemini-flash-latest",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.75,
+      "output": 3.75,
+      "currency": "usd"
+    },
+    {
+      "model": "~google/gemini-helium-latest",
       "type": "tokens",
       "channel_type": 20,
       "input": 0.75,
