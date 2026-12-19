@@ -6960,8 +6960,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.075,
-      "output": 0.3,
+      "input": 0.0375,
+      "output": 0.15,
       "currency": "usd"
     },
     {
@@ -8352,8 +8352,8 @@
       "model": "qwen/qwen3.5-9b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0425,
-      "output": 0.0625,
+      "input": 0.0245,
+      "output": 0.036,
       "currency": "usd"
     },
     {
