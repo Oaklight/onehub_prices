@@ -57,6 +57,14 @@
       "currency": "usd"
     },
     {
+      "model": "amazon/ergo-1.0:batch",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.25,
+      "output": 0.75,
+      "currency": "usd"
+    },
+    {
       "model": "amazon/ergo-1.0:tee",
       "type": "tokens",
       "channel_type": 20,
@@ -468,8 +476,8 @@
       "model": "deepseek/deepseek-chat",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.1287,
-      "output": 0.51435,
+      "input": 0.16,
+      "output": 0.445,
       "currency": "usd"
     },
     {
@@ -604,7 +612,7 @@
       "model": "deepseek/deepseek-v4.1-flash-1214",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.017,
+      "input": 0.075,
       "output": 0.3,
       "currency": "usd"
     },
@@ -1005,7 +1013,7 @@
       "type": "tokens",
       "channel_type": 20,
       "input": 0.04,
-      "output": 0.08,
+      "output": 0.225,
       "currency": "usd"
     },
     {
@@ -1020,8 +1028,8 @@
       "model": "google/gemma-4-26b-a4b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.016439,
-      "output": 0.0602765,
+      "input": 0.028125,
+      "output": 0.084375,
       "currency": "usd"
     },
     {
@@ -1060,8 +1068,8 @@
       "model": "google/gemma-4-31b-it:tee",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.06,
-      "output": 0.185,
+      "input": 0.048,
+      "output": 0.148,
       "currency": "usd"
     },
     {
@@ -1364,8 +1372,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0375,
-      "output": 0.15,
+      "input": 0.075,
+      "output": 0.3,
       "currency": "usd"
     },
     {
@@ -1606,6 +1614,14 @@
       "channel_type": 20,
       "input": 1.14,
       "output": 5.7,
+      "currency": "usd"
+    },
+    {
+      "model": "moonshotai/kimi-k3:tee",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.925,
+      "output": 4.75,
       "currency": "usd"
     },
     {
@@ -2428,8 +2444,8 @@
       "model": "openai/gpt-oss-120b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.045,
-      "output": 0.18,
+      "input": 0.0185,
+      "output": 0.085,
       "currency": "usd"
     },
     {
@@ -2844,8 +2860,8 @@
       "model": "qwen/qwen3.8-27b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.02,
-      "output": 0.675,
+      "input": 0.03,
+      "output": 0.98,
       "currency": "usd"
     },
     {
@@ -2908,16 +2924,16 @@
       "model": "qwen/qwen4-35b-a3b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.03,
-      "output": 0.18,
+      "input": 0.01,
+      "output": 0.075,
       "currency": "usd"
     },
     {
       "model": "qwen/qwen4-35b-a3b:tee",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.018,
-      "output": 0.11,
+      "input": 0.0145,
+      "output": 0.0875,
       "currency": "usd"
     },
     {
@@ -3337,27 +3353,11 @@
       "currency": "usd"
     },
     {
-      "model": "z-ai/glm-4.5",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 0.3,
-      "output": 1.1,
-      "currency": "usd"
-    },
-    {
       "model": "z-ai/glm-4.5-air",
       "type": "tokens",
       "channel_type": 20,
       "input": 0.1,
       "output": 0.55,
-      "currency": "usd"
-    },
-    {
-      "model": "z-ai/glm-4.5v",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 0.3,
-      "output": 0.9,
       "currency": "usd"
     },
     {
@@ -3380,8 +3380,8 @@
       "model": "z-ai/glm-4.7",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.3,
-      "output": 1.1,
+      "input": 0.2,
+      "output": 0.875,
       "currency": "usd"
     },
     {
@@ -3396,24 +3396,16 @@
       "model": "z-ai/glm-5",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.5,
-      "output": 1.6,
-      "currency": "usd"
-    },
-    {
-      "model": "z-ai/glm-5-turbo",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 0.6,
-      "output": 2.0,
+      "input": 0.3,
+      "output": 0.96,
       "currency": "usd"
     },
     {
       "model": "z-ai/glm-5.1",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.7,
-      "output": 2.2,
+      "input": 0.47,
+      "output": 1.475,
       "currency": "usd"
     },
     {
@@ -3556,7 +3548,7 @@
       "model": "~deepseek/deepseek-flash-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.017,
+      "input": 0.075,
       "output": 0.3,
       "currency": "usd"
     },
@@ -3630,6 +3622,14 @@
       "channel_type": 20,
       "input": 0.096,
       "output": 7.95,
+      "currency": "usd"
+    },
+    {
+      "model": "~moonshotai/kimi-latest:tee",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.925,
+      "output": 4.75,
       "currency": "usd"
     },
     {
@@ -3729,5 +3729,5 @@
       "currency": "usd"
     }
   ],
-  "updated_at": "2026-12-18T21:27:08Z"
+  "updated_at": "2026-12-19T03:12:54Z"
 }
