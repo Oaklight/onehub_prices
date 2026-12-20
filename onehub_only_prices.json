@@ -5632,8 +5632,8 @@
       "model": "amazon/ergo-1.0",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.39,
-      "output": 1.17,
+      "input": 0.5,
+      "output": 1.5,
       "currency": "usd"
     },
     {
@@ -7152,8 +7152,8 @@
       "model": "moonshotai/kimi-k2.5",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.3,
-      "output": 1.5,
+      "input": 0.25,
+      "output": 1.25,
       "currency": "usd"
     },
     {
@@ -8336,8 +8336,8 @@
       "model": "qwen/qwen3.5-35b-a3b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.075,
-      "output": 0.5,
+      "input": 0.0325,
+      "output": 0.375,
       "currency": "usd"
     },
     {
@@ -8400,8 +8400,8 @@
       "model": "qwen/qwen3.6-35b-a3b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0585,
-      "output": 0.439,
+      "input": 0.06,
+      "output": 0.45,
       "currency": "usd"
     },
     {
