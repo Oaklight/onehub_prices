@@ -621,7 +621,7 @@
       "type": "tokens",
       "channel_type": 20,
       "input": 0.0225,
-      "output": 0.1,
+      "output": 0.05,
       "currency": "usd"
     },
     {
@@ -3761,5 +3761,5 @@
       "currency": "usd"
     }
   ],
-  "updated_at": "2026-12-20T16:32:21Z"
+  "updated_at": "2026-12-20T20:56:00Z"
 }
