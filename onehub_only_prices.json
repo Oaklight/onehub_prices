@@ -6152,8 +6152,8 @@
       "model": "deepseek/deepseek-v4-pro-0813",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.66,
-      "output": 1.98,
+      "input": 0.33,
+      "output": 0.99,
       "currency": "usd"
     },
     {
@@ -6201,7 +6201,7 @@
       "type": "tokens",
       "channel_type": 20,
       "input": 0.0225,
-      "output": 0.0955,
+      "output": 0.098,
       "currency": "usd"
     },
     {
@@ -6608,8 +6608,8 @@
       "model": "google/gemma-4-26b-a4b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.028125,
-      "output": 0.084375,
+      "input": 0.0375,
+      "output": 0.1125,
       "currency": "usd"
     },
     {
@@ -7184,8 +7184,8 @@
       "model": "moonshotai/kimi-k3.1-pro",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.1035,
-      "output": 4.05,
+      "input": 0.1149,
+      "output": 4.4955,
       "currency": "usd"
     },
     {
@@ -8352,8 +8352,8 @@
       "model": "qwen/qwen3.5-9b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0375,
-      "output": 0.055,
+      "input": 0.0425,
+      "output": 0.0625,
       "currency": "usd"
     },
     {
@@ -9048,8 +9048,8 @@
       "model": "z-ai/glm-5.3",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.03485,
-      "output": 0.7,
+      "input": 0.0387,
+      "output": 0.777,
       "currency": "usd"
     },
     {
@@ -9114,6 +9114,14 @@
       "channel_type": 20,
       "input": 0.0,
       "output": 0.0,
+      "currency": "usd"
+    },
+    {
+      "model": "z-ai/glm-5.3:tee",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.9,
+      "output": 2.875,
       "currency": "usd"
     },
     {
@@ -9184,8 +9192,8 @@
       "model": "~deepseek/deepseek-pro-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.66,
-      "output": 1.98,
+      "input": 0.33,
+      "output": 0.99,
       "currency": "usd"
     },
     {
@@ -9256,8 +9264,8 @@
       "model": "~moonshotai/kimi-pro-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.1035,
-      "output": 4.05,
+      "input": 0.1149,
+      "output": 4.4955,
       "currency": "usd"
     },
     {
@@ -9346,6 +9354,14 @@
       "channel_type": 20,
       "input": 0.0,
       "output": 0.0,
+      "currency": "usd"
+    },
+    {
+      "model": "~z-ai/glm-latest:tee",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.9,
+      "output": 2.875,
       "currency": "usd"
     },
     {
