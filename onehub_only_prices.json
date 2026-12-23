@@ -6224,16 +6224,16 @@
       "model": "deepseek/deepseek-v4.1-flash-1214",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.017,
-      "output": 0.23,
+      "input": 0.0095,
+      "output": 0.065,
       "currency": "usd"
     },
     {
       "model": "deepseek/deepseek-v4.1-flash-1214:batch",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0195,
-      "output": 0.0745,
+      "input": 0.0125,
+      "output": 0.0475,
       "currency": "usd"
     },
     {
@@ -6640,16 +6640,16 @@
       "model": "google/gemma-3-4b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.02,
-      "output": 0.025,
+      "input": 0.025,
+      "output": 0.05,
       "currency": "usd"
     },
     {
       "model": "google/gemma-4-26b-a4b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.031875,
-      "output": 0.095625,
+      "input": 0.0375,
+      "output": 0.1125,
       "currency": "usd"
     },
     {
@@ -7216,8 +7216,8 @@
       "model": "moonshotai/kimi-k3.1-pro",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.1149,
-      "output": 4.4955,
+      "input": 0.15,
+      "output": 4.0,
       "currency": "usd"
     },
     {
@@ -8824,8 +8824,8 @@
       "model": "thinkingmachines/inkling-2-mini",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.012375,
-      "output": 0.0495,
+      "input": 0.03,
+      "output": 0.12,
       "currency": "usd"
     },
     {
@@ -9216,8 +9216,8 @@
       "model": "~deepseek/deepseek-flash-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.017,
-      "output": 0.23,
+      "input": 0.0095,
+      "output": 0.065,
       "currency": "usd"
     },
     {
@@ -9304,8 +9304,8 @@
       "model": "~moonshotai/kimi-pro-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.1149,
-      "output": 4.4955,
+      "input": 0.15,
+      "output": 4.0,
       "currency": "usd"
     },
     {
