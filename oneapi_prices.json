@@ -6232,8 +6232,8 @@
       "model": "deepseek/deepseek-v4.1-flash-1214:batch",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0175,
-      "output": 0.0665,
+      "input": 0.016,
+      "output": 0.0615,
       "currency": "usd"
     },
     {
@@ -6648,8 +6648,8 @@
       "model": "google/gemma-4-26b-a4b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.031875,
-      "output": 0.095625,
+      "input": 0.0375,
+      "output": 0.1125,
       "currency": "usd"
     },
     {
@@ -6832,8 +6832,8 @@
       "model": "meta-llama/llama-3.1-8b-instruct",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.025,
-      "output": 0.04,
+      "input": 0.01,
+      "output": 0.02,
       "currency": "usd"
     },
     {
@@ -15819,5 +15819,5 @@
       "output": 0.0
     }
   ],
-  "updated_at": "2026-12-24T04:14:09Z"
+  "updated_at": "2026-12-24T12:58:30Z"
 }
