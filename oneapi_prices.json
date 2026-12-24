@@ -6176,8 +6176,8 @@
       "model": "deepseek/deepseek-v4-pro",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.445,
-      "output": 0.7508,
+      "input": 0.43947,
+      "output": 0.7573,
       "currency": "usd"
     },
     {
@@ -6232,8 +6232,8 @@
       "model": "deepseek/deepseek-v4.1-flash-1214:batch",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.016,
-      "output": 0.0615,
+      "input": 0.0125,
+      "output": 0.075,
       "currency": "usd"
     },
     {
@@ -6648,8 +6648,8 @@
       "model": "google/gemma-4-26b-a4b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0375,
-      "output": 0.1125,
+      "input": 0.031875,
+      "output": 0.095625,
       "currency": "usd"
     },
     {
@@ -6992,8 +6992,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.075,
-      "output": 0.3,
+      "input": 0.0375,
+      "output": 0.15,
       "currency": "usd"
     },
     {
@@ -7248,8 +7248,8 @@
       "model": "moonshotai/kimi-k3:tee",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.925,
-      "output": 4.75,
+      "input": 1.15,
+      "output": 6.0,
       "currency": "usd"
     },
     {
@@ -8869,14 +8869,6 @@
       "currency": "usd"
     },
     {
-      "model": "thinkingmachines/inkling-small",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 0.225,
-      "output": 0.6,
-      "currency": "usd"
-    },
-    {
       "model": "thinkingmachines/inkling-small:batch",
       "type": "tokens",
       "channel_type": 20,
@@ -9104,8 +9096,8 @@
       "model": "z-ai/glm-5.3",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0387,
-      "output": 0.777,
+      "input": 0.225,
+      "output": 1.0,
       "currency": "usd"
     },
     {
@@ -9312,8 +9304,8 @@
       "model": "~moonshotai/kimi-latest:tee",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.925,
-      "output": 4.75,
+      "input": 1.15,
+      "output": 6.0,
       "currency": "usd"
     },
     {
@@ -15819,5 +15811,5 @@
       "output": 0.0
     }
   ],
-  "updated_at": "2026-12-24T12:58:30Z"
+  "updated_at": "2026-12-24T22:21:22Z"
 }
