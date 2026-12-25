@@ -612,16 +612,16 @@
       "model": "deepseek/deepseek-v4.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.065,
-      "output": 0.295,
+      "input": 0.025,
+      "output": 0.12,
       "currency": "usd"
     },
     {
       "model": "deepseek/deepseek-v4.1-flash-1017",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.049,
-      "output": 0.147,
+      "input": 0.02,
+      "output": 0.15,
       "currency": "usd"
     },
     {
@@ -644,16 +644,16 @@
       "model": "deepseek/deepseek-v4.1-flash-1214",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0065,
-      "output": 0.105,
+      "input": 0.01,
+      "output": 0.05,
       "currency": "usd"
     },
     {
       "model": "deepseek/deepseek-v4.1-flash-1214:batch",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0125,
-      "output": 0.075,
+      "input": 0.015,
+      "output": 0.088,
       "currency": "usd"
     },
     {
@@ -1068,8 +1068,8 @@
       "model": "google/gemma-4-26b-a4b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0375,
-      "output": 0.1125,
+      "input": 0.028125,
+      "output": 0.084375,
       "currency": "usd"
     },
     {
@@ -1092,8 +1092,8 @@
       "model": "google/gemma-4-31b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0345,
-      "output": 0.0575,
+      "input": 0.0445,
+      "output": 0.074,
       "currency": "usd"
     },
     {
@@ -1412,8 +1412,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.075,
-      "output": 0.3,
+      "input": 0.0375,
+      "output": 0.15,
       "currency": "usd"
     },
     {
@@ -1654,6 +1654,14 @@
       "channel_type": 20,
       "input": 2.0,
       "output": 10.0,
+      "currency": "usd"
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.15,
+      "output": 0.6,
       "currency": "usd"
     },
     {
@@ -3644,8 +3652,8 @@
       "model": "~deepseek/deepseek-flash-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0065,
-      "output": 0.105,
+      "input": 0.01,
+      "output": 0.05,
       "currency": "usd"
     },
     {
@@ -3841,5 +3849,5 @@
       "currency": "usd"
     }
   ],
-  "updated_at": "2026-12-25T12:51:27Z"
+  "updated_at": "2026-12-25T22:19:09Z"
 }
