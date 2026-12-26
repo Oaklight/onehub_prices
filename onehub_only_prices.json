@@ -5640,8 +5640,8 @@
       "model": "amazon/ergo-1.0:batch",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.2425,
-      "output": 0.733,
+      "input": 0.25,
+      "output": 0.643,
       "currency": "usd"
     },
     {
@@ -6992,8 +6992,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.075,
-      "output": 0.3,
+      "input": 0.0375,
+      "output": 0.15,
       "currency": "usd"
     },
     {
@@ -7125,6 +7125,14 @@
       "currency": "usd"
     },
     {
+      "model": "mistralai/mistral-nemo:tee",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.015,
+      "output": 0.015,
+      "currency": "usd"
+    },
+    {
       "model": "mistralai/mistral-small-24b-instruct-2501",
       "type": "tokens",
       "channel_type": 20,
@@ -7232,8 +7240,8 @@
       "model": "moonshotai/kimi-k3.1-pro:tee",
       "type": "tokens",
       "channel_type": 20,
-      "input": 2.0,
-      "output": 10.0,
+      "input": 1.0,
+      "output": 5.0,
       "currency": "usd"
     },
     {
@@ -7250,14 +7258,6 @@
       "channel_type": 20,
       "input": 1.14,
       "output": 5.7,
-      "currency": "usd"
-    },
-    {
-      "model": "moonshotai/kimi-k3:tee",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 1.15,
-      "output": 6.0,
       "currency": "usd"
     },
     {
@@ -8285,6 +8285,14 @@
       "currency": "usd"
     },
     {
+      "model": "qwen/qwen3-30b-a3b-instruct-2507:tee",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.05,
+      "output": 0.16,
+      "currency": "usd"
+    },
+    {
       "model": "qwen/qwen3-32b",
       "type": "tokens",
       "channel_type": 20,
@@ -8325,6 +8333,14 @@
       "currency": "usd"
     },
     {
+      "model": "qwen/qwen3-coder-next:tee",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.055,
+      "output": 0.4,
+      "currency": "usd"
+    },
+    {
       "model": "qwen/qwen3-next-80b-a3b-instruct",
       "type": "tokens",
       "channel_type": 20,
@@ -8346,6 +8362,14 @@
       "channel_type": 20,
       "input": 0.075,
       "output": 0.3,
+      "currency": "usd"
+    },
+    {
+      "model": "qwen/qwen3-vl-30b-a3b-instruct:tee",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.085,
+      "output": 0.325,
       "currency": "usd"
     },
     {
@@ -9317,14 +9341,6 @@
       "currency": "usd"
     },
     {
-      "model": "~moonshotai/kimi-latest:tee",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 1.15,
-      "output": 6.0,
-      "currency": "usd"
-    },
-    {
       "model": "~moonshotai/kimi-pro-latest",
       "type": "tokens",
       "channel_type": 20,
@@ -9336,8 +9352,8 @@
       "model": "~moonshotai/kimi-pro-latest:tee",
       "type": "tokens",
       "channel_type": 20,
-      "input": 2.0,
-      "output": 10.0,
+      "input": 1.0,
+      "output": 5.0,
       "currency": "usd"
     },
     {
