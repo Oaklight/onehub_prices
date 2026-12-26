@@ -6200,8 +6200,8 @@
       "model": "deepseek/deepseek-v4.1-flash-1017",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.02,
-      "output": 0.15,
+      "input": 0.0225,
+      "output": 0.125,
       "currency": "usd"
     },
     {
@@ -6672,8 +6672,8 @@
       "model": "google/gemma-4-31b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0445,
-      "output": 0.074,
+      "input": 0.0345,
+      "output": 0.058,
       "currency": "usd"
     },
     {
@@ -8280,7 +8280,7 @@
       "model": "qwen/qwen3-30b-a3b-instruct-2507",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.05,
+      "input": 0.045,
       "output": 0.15,
       "currency": "usd"
     },
@@ -8810,6 +8810,14 @@
       "channel_type": 20,
       "input": 0.0175,
       "output": 0.07025,
+      "currency": "usd"
+    },
+    {
+      "model": "tencent/hy4.1-flash:tee",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.075,
+      "output": 0.3,
       "currency": "usd"
     },
     {
