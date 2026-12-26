@@ -6232,8 +6232,8 @@
       "model": "deepseek/deepseek-v4.1-flash-1214:batch",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.015,
-      "output": 0.088,
+      "input": 0.013,
+      "output": 0.0755,
       "currency": "usd"
     },
     {
@@ -6992,8 +6992,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0375,
-      "output": 0.15,
+      "input": 0.075,
+      "output": 0.3,
       "currency": "usd"
     },
     {
@@ -8392,8 +8392,8 @@
       "model": "qwen/qwen3.5-397b-a17b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.225,
-      "output": 1.5,
+      "input": 0.25,
+      "output": 1.8,
       "currency": "usd"
     },
     {
@@ -15819,5 +15819,5 @@
       "output": 0.0
     }
   ],
-  "updated_at": "2026-12-25T22:19:09Z"
+  "updated_at": "2026-12-26T03:54:34Z"
 }
