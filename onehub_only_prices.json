@@ -6208,8 +6208,8 @@
       "model": "deepseek/deepseek-v4.1-flash-1017",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.02,
-      "output": 0.15,
+      "input": 0.049,
+      "output": 0.147,
       "currency": "usd"
     },
     {
@@ -6680,8 +6680,8 @@
       "model": "google/gemma-4-31b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0345,
-      "output": 0.058,
+      "input": 0.035,
+      "output": 0.0585,
       "currency": "usd"
     },
     {
@@ -7008,8 +7008,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0375,
-      "output": 0.15,
+      "input": 0.075,
+      "output": 0.3,
       "currency": "usd"
     },
     {
@@ -7352,8 +7352,8 @@
       "model": "nvidia/nemotron-3.5-lightning",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0125,
-      "output": 0.05,
+      "input": 0.025,
+      "output": 0.08,
       "currency": "usd"
     },
     {
@@ -8560,8 +8560,8 @@
       "model": "qwen/qwen3.8-27b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.02,
-      "output": 1.15,
+      "input": 0.03,
+      "output": 0.98,
       "currency": "usd"
     },
     {
@@ -8624,8 +8624,8 @@
       "model": "qwen/qwen4-35b-a3b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.01,
-      "output": 0.075,
+      "input": 0.03,
+      "output": 0.18,
       "currency": "usd"
     },
     {
