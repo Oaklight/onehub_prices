@@ -217,14 +217,6 @@
       "currency": "usd"
     },
     {
-      "model": "anthropic/claude-opus-4.1:batch",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 3.75,
-      "output": 18.75,
-      "currency": "usd"
-    },
-    {
       "model": "anthropic/claude-opus-4.5",
       "type": "tokens",
       "channel_type": 20,
@@ -460,8 +452,8 @@
       "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.05,
-      "output": 0.225,
+      "input": 0.1,
+      "output": 0.45,
       "currency": "usd"
     },
     {
@@ -628,8 +620,8 @@
       "model": "deepseek/deepseek-v4.1-flash-1017",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.049,
-      "output": 0.147,
+      "input": 0.02,
+      "output": 0.15,
       "currency": "usd"
     },
     {
@@ -713,14 +705,6 @@
       "currency": "usd"
     },
     {
-      "model": "google/gemini-2.5-pro-preview",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 0.625,
-      "output": 5.0,
-      "currency": "usd"
-    },
-    {
       "model": "google/gemini-3-flash-preview",
       "type": "tokens",
       "channel_type": 20,
@@ -745,23 +729,7 @@
       "currency": "usd"
     },
     {
-      "model": "google/gemini-3-pro-image-preview",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 1.0,
-      "output": 6.0,
-      "currency": "usd"
-    },
-    {
       "model": "google/gemini-3.1-flash-image",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 0.25,
-      "output": 1.5,
-      "currency": "usd"
-    },
-    {
-      "model": "google/gemini-3.1-flash-image-preview",
       "type": "tokens",
       "channel_type": 20,
       "input": 0.25,
@@ -790,14 +758,6 @@
       "channel_type": 20,
       "input": 0.0625,
       "output": 0.375,
-      "currency": "usd"
-    },
-    {
-      "model": "google/gemini-3.1-flash-lite-preview",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 0.125,
-      "output": 0.75,
       "currency": "usd"
     },
     {
@@ -1076,8 +1036,8 @@
       "model": "google/gemma-4-26b-a4b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.028125,
-      "output": 0.084375,
+      "input": 0.0375,
+      "output": 0.1125,
       "currency": "usd"
     },
     {
@@ -1100,8 +1060,8 @@
       "model": "google/gemma-4-31b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.035,
-      "output": 0.0585,
+      "input": 0.03,
+      "output": 0.05,
       "currency": "usd"
     },
     {
@@ -1164,8 +1124,8 @@
       "model": "inclusionai/ling-3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0375,
-      "output": 0.1125,
+      "input": 0.2,
+      "output": 0.6,
       "currency": "usd"
     },
     {
@@ -1324,7 +1284,7 @@
       "model": "meta/muse-glimmer-1.5",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.145,
+      "input": 0.15,
       "output": 0.6,
       "currency": "usd"
     },
@@ -1428,8 +1388,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.075,
-      "output": 0.3,
+      "input": 0.0375,
+      "output": 0.15,
       "currency": "usd"
     },
     {
@@ -3044,8 +3004,8 @@
       "model": "qwen/qwen4-35b-a3b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.03,
-      "output": 0.18,
+      "input": 0.01,
+      "output": 0.075,
       "currency": "usd"
     },
     {
@@ -3897,5 +3857,5 @@
       "currency": "usd"
     }
   ],
-  "updated_at": "2026-12-28T03:58:14Z"
+  "updated_at": "2026-12-28T15:10:21Z"
 }
