@@ -60,8 +60,8 @@
       "model": "amazon/ergo-1.0:batch",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.248,
-      "output": 0.7255,
+      "input": 0.229,
+      "output": 0.669,
       "currency": "usd"
     },
     {
@@ -596,8 +596,8 @@
       "model": "deepseek/deepseek-v4-pro",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.45,
-      "output": 0.85,
+      "input": 0.44954,
+      "output": 0.89908,
       "currency": "usd"
     },
     {
@@ -1060,8 +1060,8 @@
       "model": "google/gemma-4-31b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0305,
-      "output": 0.0515,
+      "input": 0.0435,
+      "output": 0.073,
       "currency": "usd"
     },
     {
@@ -1388,8 +1388,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.075,
-      "output": 0.3,
+      "input": 0.0375,
+      "output": 0.15,
       "currency": "usd"
     },
     {
@@ -3857,5 +3857,5 @@
       "currency": "usd"
     }
   ],
-  "updated_at": "2026-12-30T13:26:36Z"
+  "updated_at": "2026-12-30T23:06:47Z"
 }
