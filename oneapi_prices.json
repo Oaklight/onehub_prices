@@ -5640,8 +5640,8 @@
       "model": "amazon/ergo-1.0:batch",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.2445,
-      "output": 0.7335,
+      "input": 0.2335,
+      "output": 0.683,
       "currency": "usd"
     },
     {
@@ -6176,7 +6176,7 @@
       "model": "deepseek/deepseek-v4-pro",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.43947,
+      "input": 0.445,
       "output": 0.75345,
       "currency": "usd"
     },
@@ -6640,8 +6640,8 @@
       "model": "google/gemma-4-31b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0515,
-      "output": 0.0865,
+      "input": 0.0395,
+      "output": 0.066,
       "currency": "usd"
     },
     {
@@ -6968,8 +6968,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0375,
-      "output": 0.15,
+      "input": 0.075,
+      "output": 0.3,
       "currency": "usd"
     },
     {
@@ -8808,8 +8808,8 @@
       "model": "tencent/hy4-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0175,
-      "output": 0.07025,
+      "input": 0.025,
+      "output": 0.1,
       "currency": "usd"
     },
     {
@@ -9120,8 +9120,8 @@
       "model": "z-ai/glm-5.3",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.225,
-      "output": 1.0,
+      "input": 0.0387,
+      "output": 0.777,
       "currency": "usd"
     },
     {
@@ -15827,5 +15827,5 @@
       "output": 0.0
     }
   ],
-  "updated_at": "2026-12-29T22:57:08Z"
+  "updated_at": "2026-12-30T04:15:42Z"
 }
