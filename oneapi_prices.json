@@ -5640,8 +5640,8 @@
       "model": "amazon/ergo-1.0:batch",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.2335,
-      "output": 0.683,
+      "input": 0.248,
+      "output": 0.7255,
       "currency": "usd"
     },
     {
@@ -6176,8 +6176,8 @@
       "model": "deepseek/deepseek-v4-pro",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.445,
-      "output": 0.75345,
+      "input": 0.45,
+      "output": 0.85,
       "currency": "usd"
     },
     {
@@ -6224,16 +6224,16 @@
       "model": "deepseek/deepseek-v4.1-flash-1214",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0075,
-      "output": 0.03,
+      "input": 0.075,
+      "output": 0.3,
       "currency": "usd"
     },
     {
       "model": "deepseek/deepseek-v4.1-flash-1214:batch",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.019,
-      "output": 0.0675,
+      "input": 0.025,
+      "output": 0.075,
       "currency": "usd"
     },
     {
@@ -6616,8 +6616,8 @@
       "model": "google/gemma-4-26b-a4b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.031875,
-      "output": 0.095625,
+      "input": 0.02275,
+      "output": 0.1105,
       "currency": "usd"
     },
     {
@@ -6640,8 +6640,8 @@
       "model": "google/gemma-4-31b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0395,
-      "output": 0.066,
+      "input": 0.0305,
+      "output": 0.0515,
       "currency": "usd"
     },
     {
@@ -8264,8 +8264,8 @@
       "model": "qwen/qwen3-30b-a3b-instruct-2507",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.045,
-      "output": 0.15,
+      "input": 0.05,
+      "output": 0.16,
       "currency": "usd"
     },
     {
@@ -9248,8 +9248,8 @@
       "model": "~deepseek/deepseek-flash-latest",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0075,
-      "output": 0.03,
+      "input": 0.075,
+      "output": 0.3,
       "currency": "usd"
     },
     {
@@ -15827,5 +15827,5 @@
       "output": 0.0
     }
   ],
-  "updated_at": "2026-12-30T04:15:42Z"
+  "updated_at": "2026-12-30T13:26:37Z"
 }
