@@ -5640,8 +5640,8 @@
       "model": "amazon/ergo-1.0:batch",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.229,
-      "output": 0.669,
+      "input": 0.234,
+      "output": 0.7015,
       "currency": "usd"
     },
     {
@@ -6616,8 +6616,8 @@
       "model": "google/gemma-4-26b-a4b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.016439,
-      "output": 0.0602765,
+      "input": 0.02275,
+      "output": 0.1105,
       "currency": "usd"
     },
     {
@@ -6640,8 +6640,8 @@
       "model": "google/gemma-4-31b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0535,
-      "output": 0.09,
+      "input": 0.0295,
+      "output": 0.049,
       "currency": "usd"
     },
     {
@@ -6933,14 +6933,6 @@
       "currency": "usd"
     },
     {
-      "model": "microsoft/phi-4",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 0.035,
-      "output": 0.07,
-      "currency": "usd"
-    },
-    {
       "model": "minimax/minimax-m2.5",
       "type": "tokens",
       "channel_type": 20,
@@ -6986,22 +6978,6 @@
       "channel_type": 20,
       "input": 0.4,
       "output": 1.55,
-      "currency": "usd"
-    },
-    {
-      "model": "mistralai/codestral-2508",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 0.15,
-      "output": 0.45,
-      "currency": "usd"
-    },
-    {
-      "model": "mistralai/codestral-2508:batch",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 0.075,
-      "output": 0.225,
       "currency": "usd"
     },
     {
@@ -8584,8 +8560,8 @@
       "model": "qwen/qwen4-35b-a3b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.03,
-      "output": 0.18,
+      "input": 0.01,
+      "output": 0.075,
       "currency": "usd"
     },
     {
@@ -8632,8 +8608,8 @@
       "model": "reflection/beam-1.0-501b-a23b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0625,
-      "output": 0.2,
+      "input": 0.13,
+      "output": 0.5,
       "currency": "usd"
     },
     {
@@ -15827,5 +15803,5 @@
       "output": 0.0
     }
   ],
-  "updated_at": "2026-12-31T04:26:45Z"
+  "updated_at": "2026-12-31T13:41:29Z"
 }
