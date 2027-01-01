@@ -6960,8 +6960,8 @@
       "model": "minimax/minimax-m3.1-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.075,
-      "output": 0.3,
+      "input": 0.0375,
+      "output": 0.15,
       "currency": "usd"
     },
     {
@@ -7016,16 +7016,16 @@
       "model": "mistralai/mistral-5-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.042,
-      "output": 0.12,
+      "input": 0.084,
+      "output": 0.24,
       "currency": "usd"
     },
     {
       "model": "mistralai/mistral-5-nano",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.021,
-      "output": 0.06,
+      "input": 0.042,
+      "output": 0.12,
       "currency": "usd"
     },
     {
@@ -8650,6 +8650,14 @@
       "channel_type": 20,
       "input": 0.1,
       "output": 0.3,
+      "currency": "usd"
+    },
+    {
+      "model": "river/river-1-base",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.25,
+      "output": 1.25,
       "currency": "usd"
     },
     {
@@ -15811,5 +15819,5 @@
       "output": 0.0
     }
   ],
-  "updated_at": "2027-01-01T14:13:00Z"
+  "updated_at": "2027-01-01T23:00:56Z"
 }
