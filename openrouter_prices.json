@@ -828,20 +828,28 @@
       "model": "google/gemini-3.6-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.375,
-      "output": 1.875,
+      "input": 0.75,
+      "output": 3.75,
       "currency": "usd"
     },
     {
       "model": "google/gemini-3.6-flash:batch",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.1875,
-      "output": 0.9375,
+      "input": 0.375,
+      "output": 1.875,
       "currency": "usd"
     },
     {
       "model": "google/gemini-3.7-flash",
+      "type": "tokens",
+      "channel_type": 20,
+      "input": 0.75,
+      "output": 3.75,
+      "currency": "usd"
+    },
+    {
+      "model": "google/gemini-3.7-flash:batch",
       "type": "tokens",
       "channel_type": 20,
       "input": 0.375,
@@ -849,27 +857,19 @@
       "currency": "usd"
     },
     {
-      "model": "google/gemini-3.7-flash:batch",
-      "type": "tokens",
-      "channel_type": 20,
-      "input": 0.1875,
-      "output": 0.9375,
-      "currency": "usd"
-    },
-    {
       "model": "google/gemini-3.8-flash",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.4125,
-      "output": 2.0625,
+      "input": 0.825,
+      "output": 4.125,
       "currency": "usd"
     },
     {
       "model": "google/gemini-3.8-flash:batch",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.1875,
-      "output": 0.9375,
+      "input": 0.375,
+      "output": 1.875,
       "currency": "usd"
     },
     {
@@ -1060,8 +1060,8 @@
       "model": "google/gemma-4-31b-it",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.0395,
-      "output": 0.066,
+      "input": 0.0295,
+      "output": 0.049,
       "currency": "usd"
     },
     {
@@ -1220,8 +1220,8 @@
       "model": "meta-llama/llama-3.1-8b-instruct",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.025,
-      "output": 0.04,
+      "input": 0.01,
+      "output": 0.02,
       "currency": "usd"
     },
     {
@@ -2484,8 +2484,8 @@
       "model": "openai/gpt-oss-safeguard-20b",
       "type": "tokens",
       "channel_type": 20,
-      "input": 0.085,
-      "output": 0.18,
+      "input": 0.035,
+      "output": 0.1,
       "currency": "usd"
     },
     {
@@ -3841,5 +3841,5 @@
       "currency": "usd"
     }
   ],
-  "updated_at": "2027-01-01T04:43:40Z"
+  "updated_at": "2027-01-01T14:12:59Z"
 }
